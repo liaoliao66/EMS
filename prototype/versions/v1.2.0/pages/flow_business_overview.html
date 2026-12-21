@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 完整业务流程图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .mermaid { display: flex; justify-content: center; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">完整业务流程图</h1>
+    <p class="mt-2 text-sm text-slate-600">按标准主链路：配置 → 建档 → 日常作业（点巡检 / 保养 / 维修 / 运营旁路）→ 闭环收口。维修支线为 v1.2.0 已确认口径。</p>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <pre class="mermaid">
+flowchart TB
+  Start([开始]) --> Cfg[基础配置<br/>设备清单 / 保养标准 / 点巡检标准 / 参数配置 / 维修方案模板]
+  Cfg --> Dev[新增运营设备<br/>在场建档并生成设备码]
+  Dev --> Area[配置点巡检区域并下载二维码]
+  Area --> Daily{日常业务入口}
+
+  Daily -->|点巡检| Insp[PC或移动扫码录入记录]
+  Insp --> InspR{结果是否异常?}
+  InspR -->|正常| InspOk[记录归档]
+  InspR -->|异常| InspAb[异常归档·含照片]
+  InspAb -->|建议立即维修| FaultN[生成故障通知]
+  FaultN --> RepairStart
+  InspAb -->|仅归档| InspOk
+  InspOk --> Daily
+
+  Daily -->|周期保养| MaintN[保养通知记录]
+  MaintN --> MaintP[创建保养计划]
+  MaintP --> MaintF[派工与完工验收]
+  MaintF --> MaintX[回写下次保养日期]
+  MaintX --> Daily
+
+  Daily -->|故障维修| RepairStart[故障报修提交<br/>运行状态→故障中]
+  RepairStart --> Confirm{设备管理员确认成立?}
+  Confirm -->|否| Reject[驳回/合并/转单并回滚状态]
+  Reject --> Daily
+  Confirm -->|是| Match{匹配维修方案模板?}
+  Match -->|命中| Draft[自动生成计划草稿]
+  Match -->|未命中| Manual[人工新建维修计划]
+  Draft --> Plan[完善并提交维修计划]
+  Manual --> Plan
+  Plan --> Hz{需要危险作业?}
+  Hz -->|是| HzLink[并联发起危作<br/>仅关联平台单号与状态]
+  Hz -->|否| PlanOk[计划业务生效]
+  HzLink --> PlanOk
+  PlanOk --> Win{不停机小修且免窗口?}
+  Win -->|否| TCC[中控同意作业窗口]
+  Win -->|是| FreeWin[免窗口留痕]
+  TCC --> Gate{危作已通过或不需要?}
+  FreeWin --> Gate
+  Gate -->|否| Block[禁止开工]
+  Gate -->|是| Work[维修派工开工并撰写报告<br/>一计划一派工]
+  Work --> Root{故障已根治?}
+  Root -->|否| Pause[阶段停工挂起]
+  Pause --> Match
+  Root -->|是| Final[中控确认维修完毕·终验关单]
+  Final --> Recover[运行状态恢复]
+  Recover --> Daily
+
+  Daily -->|运营旁路| Ops[投保/理赔/租赁/报废/处置/退租]
+  Ops --> Daily
+  Daily -->|结束运营| End([业务结束])
+      </pre>
+    </div>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">正常流程</h2>
+        <p class="mt-2">配置建档后，按入口进入点巡检/保养/维修，各自闭环后回到日常入口。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">边界情况</h2>
+        <p class="mt-2">巡检异常可仅归档；维修可免窗口；大型故障未根治回流再建计划。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">异常兜底</h2>
+        <p class="mt-2">确认不成立回滚；危作未过禁止开工；未根治禁止终验关单。</p>
+      </div>
+    </section>
+
+    <p class="mt-6 text-sm">
+      <a class="text-teal-700 hover:underline" href="flow_index.html">流程图入口</a>
+      <span class="text-slate-300"> · </span>
+      <a class="text-teal-700 hover:underline" href="flow_repair_process.html">维修主流程</a>
+      <span class="text-slate-300"> · </span>
+      <a class="text-teal-700 hover:underline" href="../../../docs/versions/v1.2.0/prd.html">PRD 阅读页</a>
+    </p>
+  </div>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#f8fafc",
+        primaryTextColor: "#0f172a",
+        primaryBorderColor: "#64748b",
+        lineColor: "#64748b",
+        secondaryColor: "#f1f5f9",
+        tertiaryColor: "#ffffff",
+        fontFamily: "-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"
+      },
+      flowchart: { curve: "basis", htmlLabels: true, padding: 12 }
+    });
+  </script>
+</body>
+</html>

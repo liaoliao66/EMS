@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body{margin:0;padding:28px 36px 40px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#0f172a;}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e;}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;}
+.mermaid{display:flex;justify-content:center;}
+.legend{margin-top:16px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;}
+</style></head><body>
+<h1>点巡检业务流程图</h1><p class='desc'>主责：巡检文员（企微扫码为主）。区域建码 → 现场录入 → 正常闭环 / 异常留证；异常且「立即维修」联动故障通知。</p><pre class='mermaid'>
+
+flowchart TD
+  A([开始]) --> B[选择状态正常的运营设备]
+  B --> C[新增点巡检区域<br/>区域编号唯一]
+  C --> D[生成区域二维码<br/>新增后永久不变]
+  D --> E[下载或打包下载并现场张贴]
+  E --> G{录入入口}
+  G -->|企微扫码| H[扫码识别区域]
+  G -->|PC 点巡检记录| I[选择已启用区域]
+  H --> J[按点巡检标准逐项填写]
+  I --> J
+  J --> K{是否全部检查项正常?}
+  K -->|是| L[说明/照片非必填]
+  L --> M[保存或提交]
+  M --> N([正常闭环])
+  K -->|任一项异常| O[整单判定异常]
+  O --> P[必须上传现场照片]
+  P --> Q[必须填写维修建议]
+  Q --> R{是否立即维修?}
+  R -->|是| S[沉淀故障通知只读]
+  S --> T([转维修：故障报修])
+  R -->|否| V[保存异常记录]
+  V --> W([异常留痕结束])
+  M -.-> X[[平台审批承接]]
+  V -.-> X
+  style A fill:#ccfbf1,stroke:#0f766e
+  style N fill:#ccfbf1,stroke:#0f766e
+  style D fill:#f0fdfa,stroke:#0f766e
+  style P fill:#ffedd5,stroke:#b45309
+  style Q fill:#ffedd5,stroke:#b45309
+  style S fill:#fee2e2,stroke:#b91c1c
+  style T fill:#fee2e2,stroke:#b91c1c
+  style W fill:#ffedd5,stroke:#b45309
+  style X fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
+
+</pre><div class='legend'>要点：区域码永久不变；任一项异常=整单异常；异常必须照片+维修建议；有巡检记录的区域不可删除。</div>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'base',
+themeVariables:{primaryColor:'#f0fdfa',primaryTextColor:'#0f172a',primaryBorderColor:'#0f766e',
+lineColor:'#64748b',secondaryColor:'#f8fafc',tertiaryColor:'#fff',
+fontFamily:'-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'},
+flowchart:{curve:'basis',htmlLabels:true,padding:14}});
+</script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body{margin:0;padding:28px 36px 40px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#0f172a;}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e;}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;}
+.mermaid{display:flex;justify-content:center;}
+.legend{margin-top:16px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;}
+</style></head><body>
+<h1>维修业务流程图</h1><p class='desc'>主责：维保人员。巡检联动或手工报修 → 计划（可多条）→ 派工（一计划一次）→ 完工（一故障一次）。</p><pre class='mermaid'>
+
+flowchart TD
+  A([故障发现]) --> B{入口来源}
+  B -->|巡检异常且立即维修| C[故障通知只读]
+  C --> D[故障报修]
+  B -->|直接报修| D
+  D --> E[选设备并填写故障信息]
+  E --> F[保存报修单]
+  F --> G[状态:待计划]
+  G --> H[新增维修计划<br/>时间晚于报修时间]
+  H --> I[保存或提交]
+  I --> J[[平台审批承接]]
+  J --> K{是否继续加计划?}
+  K -->|是 一故障多计划| H
+  K -->|否| L{计划生效且故障未完工?}
+  L -->|否| M[等待生效]
+  M --> L
+  L -->|是| N[维修派工<br/>一计划一次]
+  N --> O{作废计划?}
+  O -->|无派工| P[允许作废]
+  O -->|已派工| Q[拦截无法作废]
+  N --> R[维修完工<br/>回显全部计划与派工]
+  R --> T{是否已完工过?}
+  T -->|是| U[拦截:一故障一次完工]
+  T -->|否| V[验收确认]
+  V --> W[状态:已完工]
+  W --> X[设备运行状态恢复]
+  X --> Y([维修闭环结束])
+  style A fill:#fee2e2,stroke:#b91c1c
+  style C fill:#f8fafc,stroke:#94a3b8
+  style J fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
+  style Q fill:#fee2e2,stroke:#b91c1c
+  style U fill:#fee2e2,stroke:#b91c1c
+  style Y fill:#ccfbf1,stroke:#0f766e
+  style N fill:#ffedd5,stroke:#b45309
+  style V fill:#ccfbf1,stroke:#0f766e
+
+</pre><div class='legend'>硬规则：一故障多计划 · 一计划一派工 · 一故障一完工。故障通知不能代替报修单。</div>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'base',
+themeVariables:{primaryColor:'#f0fdfa',primaryTextColor:'#0f172a',primaryBorderColor:'#0f766e',
+lineColor:'#64748b',secondaryColor:'#f8fafc',tertiaryColor:'#fff',
+fontFamily:'-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'},
+flowchart:{curve:'basis',htmlLabels:true,padding:14}});
+</script></body></html>

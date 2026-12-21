@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 故障状态机</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .mermaid { display: flex; justify-content: center; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">故障报修状态机</h1>
+    <p class="mt-2 text-sm text-slate-600">配套运行状态：报修提交→故障中；计划生效→维修中；中控终验→恢复闲置中；驳回→回滚。</p>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">故障单状态</h2>
+      <pre class="mermaid">
+stateDiagram-v2
+  [*] --> 待确认: 报修提交
+  待确认 --> 已关闭: 管理员驳回/合并
+  待确认 --> 待计划: 管理员确认成立
+  待计划 --> 待维修: 已建计划未生效
+  待维修 --> 待窗口: 计划生效且需窗口
+  待维修 --> 待派工: 计划生效且免窗口
+  待窗口 --> 待派工: 中控同意作业
+  待派工 --> 作业中: 派工开工且危作校验通过
+  作业中 --> 阶段停工: 本窗口结束未根治
+  阶段停工 --> 待计划: 再建下一条计划
+  作业中 --> 待终验: 报告提交且可关单
+  待终验 --> 已完工: 中控确认维修完毕
+  已关闭 --> [*]
+  已完工 --> [*]
+      </pre>
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">运营设备运行状态（维修相关）</h2>
+      <pre class="mermaid">
+stateDiagram-v2
+  [*] --> 闲置中
+  闲置中 --> 运行中: 手工调整
+  运行中 --> 闲置中: 手工调整
+  闲置中 --> 故障中: 报修提交
+  运行中 --> 故障中: 报修提交
+  故障中 --> 闲置中: 驳回回滚(原闲置)
+  故障中 --> 运行中: 驳回回滚(原运行)
+  故障中 --> 维修中: 计划业务生效
+  维修中 --> 故障中: 阶段停工且无进行中派工
+  维修中 --> 闲置中: 中控终验关单
+      </pre>
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-900">
+            <th class="py-2 pr-3">状态</th>
+            <th class="py-2 pr-3">谁推进</th>
+            <th class="py-2">允许的关键动作</th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-600">
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">待确认</td><td class="py-2 pr-3">设备管理员</td><td class="py-2">确认 / 驳回</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">待计划</td><td class="py-2 pr-3">维保负责人</td><td class="py-2">匹配模板 / 新建计划</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">待窗口</td><td class="py-2 pr-3">中控人员</td><td class="py-2">同意 / 驳回作业窗口</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">待派工 / 作业中</td><td class="py-2 pr-3">维修人员</td><td class="py-2">派工开工、写报告（一计划一派工）</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">阶段停工</td><td class="py-2 pr-3">维保负责人</td><td class="py-2">新建下一条计划（不可同计划再派工）</td></tr>
+          <tr><td class="py-2 pr-3">待终验 / 已完工</td><td class="py-2 pr-3">中控人员</td><td class="py-2">确认维修完毕=关单</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 text-sm">
+      <a class="text-teal-700 hover:underline" href="flow_index.html">返回流程图入口</a>
+      <span class="text-slate-300"> · </span>
+      <a class="text-teal-700 hover:underline" href="flow_repair_large.html">大型故障示意</a>
+    </p>
+  </div>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#f8fafc",
+        primaryTextColor: "#0f172a",
+        primaryBorderColor: "#64748b",
+        lineColor: "#64748b",
+        fontFamily: "-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"
+      }
+    });
+  </script>
+</body>
+</html>

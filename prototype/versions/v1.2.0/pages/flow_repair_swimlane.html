@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 设备维修职能泳道图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .lane-alt { fill: #f8fafc; }
+    .lane-border { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .node-cap { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; }
+    .node-box { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; }
+    .node-dia { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+    .node-dash { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .flow { fill: none; stroke: #475569; stroke-width: 1.5; marker-end: url(#arr); }
+    .txt { font-size: 12px; fill: #0f172a; }
+    .txt2 { font-size: 11px; fill: #334155; }
+    .br { font-size: 11px; fill: #64748b; }
+    .head { font-size: 13px; font-weight: 650; fill: #f8fafc; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="mx-auto max-w-[1280px] px-4 py-8">
+    <header class="mb-6">
+      <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">设备维修 · 职能泳道图</h1>
+      <p class="mt-2 text-sm text-slate-600">载体：独立 HTML 内嵌 SVG。虚线框为平台约束（危作/计划生效回写），不画审批页。列内竖走、跨列平走；大型故障未根治从下层回流再建计划。</p>
+    </header>
+
+    <div class="mb-4 flex flex-wrap gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <span>胶囊=起止</span>
+      <span>矩形=处理</span>
+      <span>菱形=判断</span>
+      <span>虚线框=平台约束</span>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <svg viewBox="0 0 1160 1320" width="1160" height="1320" role="img" aria-label="设备维修职能泳道图">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#475569" />
+          </marker>
+        </defs>
+
+        <!-- 五列背景 -->
+        <rect x="20" y="20" width="224" height="1280" class="lane-alt" />
+        <rect x="244" y="20" width="224" height="1280" fill="#fff" />
+        <rect x="468" y="20" width="224" height="1280" class="lane-alt" />
+        <rect x="692" y="20" width="224" height="1280" fill="#fff" />
+        <rect x="916" y="20" width="224" height="1280" class="lane-alt" />
+        <rect x="20" y="20" width="1120" height="1280" class="lane-border" />
+        <line x1="244" y1="20" x2="244" y2="1300" stroke="#e2e8f0" />
+        <line x1="468" y1="20" x2="468" y2="1300" stroke="#e2e8f0" />
+        <line x1="692" y1="20" x2="692" y2="1300" stroke="#e2e8f0" />
+        <line x1="916" y1="20" x2="916" y2="1300" stroke="#e2e8f0" />
+
+        <!-- 列头 -->
+        <rect x="20" y="20" width="224" height="48" fill="#0f172a" />
+        <rect x="244" y="20" width="224" height="48" fill="#0f172a" />
+        <rect x="468" y="20" width="224" height="48" fill="#0f172a" />
+        <rect x="692" y="20" width="224" height="48" fill="#0f172a" />
+        <rect x="916" y="20" width="224" height="48" fill="#0f172a" />
+        <text x="132" y="50" text-anchor="middle" class="head">报障人</text>
+        <text x="356" y="50" text-anchor="middle" class="head">设备管理员</text>
+        <text x="580" y="50" text-anchor="middle" class="head">维保负责人</text>
+        <text x="804" y="50" text-anchor="middle" class="head">中控人员</text>
+        <text x="1028" y="50" text-anchor="middle" class="head">维修人员</text>
+
+        <!-- ===== 报障人 ===== -->
+        <rect x="52" y="90" width="160" height="34" rx="17" class="node-cap" />
+        <text x="132" y="112" text-anchor="middle" class="txt">开始：发现异常</text>
+
+        <rect x="52" y="150" width="160" height="48" rx="6" class="node-box" />
+        <text x="132" y="170" text-anchor="middle" class="txt2">提交故障报修</text>
+        <text x="132" y="188" text-anchor="middle" class="txt2">运行状态→故障中</text>
+
+        <!-- ===== 设备管理员 ===== -->
+        <rect x="276" y="230" width="160" height="48" rx="6" class="node-box" />
+        <text x="356" y="250" text-anchor="middle" class="txt2">故障确认与分级</text>
+        <text x="356" y="268" text-anchor="middle" class="txt2">唯一确认角色</text>
+
+        <polygon points="356,320 396,350 356,380 316,350" class="node-dia" />
+        <text x="356" y="354" text-anchor="middle" class="txt2">成立?</text>
+
+        <rect x="276" y="420" width="160" height="48" rx="6" class="node-box" />
+        <text x="356" y="440" text-anchor="middle" class="txt2">驳回/合并/转单</text>
+        <text x="356" y="458" text-anchor="middle" class="txt2">回滚运行状态</text>
+
+        <rect x="276" y="500" width="160" height="34" rx="17" class="node-cap" />
+        <text x="356" y="522" text-anchor="middle" class="txt">不成立结束</text>
+
+        <!-- ===== 维保 ===== -->
+        <polygon points="580,320 624,350 580,380 536,350" class="node-dia" />
+        <text x="580" y="346" text-anchor="middle" class="txt2">匹配方案</text>
+        <text x="580" y="362" text-anchor="middle" class="txt2">模板?</text>
+
+        <rect x="500" y="410" width="160" height="48" rx="6" class="node-box" />
+        <text x="580" y="430" text-anchor="middle" class="txt2">自动生成计划草稿</text>
+        <text x="580" y="448" text-anchor="middle" class="txt2">模板带出项目</text>
+
+        <rect x="500" y="490" width="160" height="34" rx="6" class="node-box" />
+        <text x="580" y="512" text-anchor="middle" class="txt2">人工新建维修计划</text>
+
+        <rect x="500" y="560" width="160" height="48" rx="6" class="node-box" />
+        <text x="580" y="580" text-anchor="middle" class="txt2">完善并提交计划</text>
+        <text x="580" y="598" text-anchor="middle" class="txt2">一故障可多计划</text>
+
+        <polygon points="580,650 620,680 580,710 540,680" class="node-dia" />
+        <text x="580" y="684" text-anchor="middle" class="txt2">需危作?</text>
+
+        <rect x="500" y="750" width="160" height="48" rx="6" class="node-dash" />
+        <text x="580" y="770" text-anchor="middle" class="txt2">并联发起危作申请</text>
+        <text x="580" y="788" text-anchor="middle" class="txt2">仅关联单号与状态</text>
+
+        <rect x="500" y="830" width="160" height="34" rx="6" class="node-dash" />
+        <text x="580" y="852" text-anchor="middle" class="txt2">计划业务生效回写</text>
+
+        <polygon points="580,900 630,930 580,960 530,930" class="node-dia" />
+        <text x="580" y="926" text-anchor="middle" class="txt2">免窗口?</text>
+        <text x="580" y="942" text-anchor="middle" class="txt2">不停机小修</text>
+
+        <rect x="500" y="1180" width="160" height="48" rx="6" class="node-box" />
+        <text x="580" y="1200" text-anchor="middle" class="txt2">阶段停工挂起</text>
+        <text x="580" y="1218" text-anchor="middle" class="txt2">再建下一条计划</text>
+
+        <!-- ===== 中控 ===== -->
+        <rect x="724" y="900" width="160" height="48" rx="6" class="node-box" />
+        <text x="804" y="920" text-anchor="middle" class="txt2">受理作业窗口</text>
+        <text x="804" y="938" text-anchor="middle" class="txt2">停机许可</text>
+
+        <rect x="724" y="980" width="160" height="34" rx="6" class="node-box" />
+        <text x="804" y="1002" text-anchor="middle" class="txt2">同意作业</text>
+
+        <rect x="724" y="1120" width="160" height="48" rx="6" class="node-box" />
+        <text x="804" y="1140" text-anchor="middle" class="txt2">确认维修完毕</text>
+        <text x="804" y="1158" text-anchor="middle" class="txt2">终验关单</text>
+
+        <rect x="724" y="1210" width="160" height="34" rx="17" class="node-cap" />
+        <text x="804" y="1232" text-anchor="middle" class="txt">故障已完工</text>
+
+        <!-- ===== 维修人员 ===== -->
+        <rect x="948" y="900" width="160" height="48" rx="6" class="node-dash" />
+        <text x="1028" y="920" text-anchor="middle" class="txt2">开工闸口校验</text>
+        <text x="1028" y="938" text-anchor="middle" class="txt2">危作通过/不需要</text>
+
+        <rect x="948" y="980" width="160" height="48" rx="6" class="node-box" />
+        <text x="1028" y="1000" text-anchor="middle" class="txt2">进场派工开工</text>
+        <text x="1028" y="1018" text-anchor="middle" class="txt2">一计划一派工</text>
+
+        <rect x="948" y="1060" width="160" height="34" rx="6" class="node-box" />
+        <text x="1028" y="1082" text-anchor="middle" class="txt2">撰写维修报告</text>
+
+        <polygon points="1028,1120 1068,1150 1028,1180 988,1150" class="node-dia" />
+        <text x="1028" y="1154" text-anchor="middle" class="txt2">已根治?</text>
+
+        <!-- ===== 连线 ===== -->
+        <path class="flow" d="M132,124 V150" />
+        <path class="flow" d="M132,198 V254 H276" />
+        <path class="flow" d="M356,278 V320" />
+
+        <!-- 否：不成立 -->
+        <path class="flow" d="M356,380 V420" />
+        <text x="368" y="405" class="br">否</text>
+        <path class="flow" d="M356,468 V500" />
+
+        <!-- 是：到维保匹配 -->
+        <path class="flow" d="M396,350 H536" />
+        <text x="450" y="342" class="br">是</text>
+
+        <!-- 命中 / 未命中 -->
+        <path class="flow" d="M580,380 V410" />
+        <text x="592" y="400" class="br">命中</text>
+        <path class="flow" d="M624,350 H660 V507 H580" />
+        <text x="640" y="342" class="br">未命中</text>
+        <path class="flow" d="M580,458 V560" />
+        <path class="flow" d="M580,524 V560" />
+        <path class="flow" d="M580,608 V650" />
+
+        <!-- 危作 -->
+        <path class="flow" d="M580,710 V750" />
+        <text x="592" y="735" class="br">是</text>
+        <path class="flow" d="M620,680 H660 V847 H580" />
+        <text x="640" y="672" class="br">否</text>
+        <path class="flow" d="M580,798 V830" />
+        <path class="flow" d="M580,864 V900" />
+
+        <!-- 免窗口：是→维修闸口；否→中控 -->
+        <path class="flow" d="M580,960 V1004 H948" />
+        <text x="620" y="984" class="br">是·免窗口</text>
+        <path class="flow" d="M630,930 H724" />
+        <text x="660" y="922" class="br">否</text>
+
+        <path class="flow" d="M804,948 V980" />
+        <path class="flow" d="M884,997 H948" />
+
+        <path class="flow" d="M1028,948 V980" />
+        <path class="flow" d="M1028,1028 V1060" />
+        <path class="flow" d="M1028,1094 V1120" />
+
+        <!-- 已根治 → 中控终验 -->
+        <path class="flow" d="M988,1150 H884 V1144" />
+        <text x="920" y="1142" class="br">是</text>
+        <path class="flow" d="M804,1168 V1210" />
+
+        <!-- 未根治：下绕回流维保 -->
+        <path class="flow" d="M1028,1180 V1260 H580 V1228" />
+        <text x="820" y="1252" class="br">否 · 大型故障继续</text>
+        <path class="flow" d="M500,1204 H440 V584 H500" />
+      </svg>
+    </div>
+
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <h2 class="text-base font-semibold text-slate-900">文字解读</h2>
+      <ol class="mt-2 list-decimal space-y-1 pl-5">
+        <li>报障人提交后设备即标「故障中」，不等到建计划。</li>
+        <li>设备管理员确认是进入维修链的唯一闸口；不成立必须回滚状态。</li>
+        <li>维保侧用方案模板加速出草稿；危作与计划并联，但只存平台单号。</li>
+        <li>中控管「能不能修/何时修」与终验关单；维修人员管进场与报告。</li>
+        <li>未根治不得关单：阶段停工后新建计划（因一计划仅一派工）。</li>
+      </ol>
+      <p class="mt-4 text-xs text-slate-500">
+        <a class="text-teal-700 hover:underline" href="flow_index.html">流程图入口</a>
+        · <a class="text-teal-700 hover:underline" href="../../../docs/versions/v1.2.0/prd.html">PRD</a>
+      </p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 维修主业务流程图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .mermaid { display: flex; justify-content: center; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">维修主业务流程图</h1>
+    <p class="mt-2 text-sm text-slate-600">结论前置：宽入口报障 → 设备管理员确认 → 方案模板/计划 → 危作关联 → 中控窗口 → 派工报告 → 中控终验。本地浏览器打开即可。</p>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <pre class="mermaid">
+flowchart TB
+  A([发现异常]) --> B[任何人提交故障报修]
+  B --> B1[运行状态立即变为故障中]
+  B1 --> C[设备管理员确认与分级]
+  C -->|不成立| C1[驳回/合并/转单]
+  C1 --> C2[回滚运行状态]
+  C2 --> Z1([结束])
+  C -->|成立| D{匹配维修方案模板?}
+  D -->|命中| E[自动生成维修计划草稿]
+  D -->|未命中| F[人工新建维修计划]
+  E --> G[完善并提交维修计划]
+  F --> G
+  G --> H{需要危险作业?}
+  H -->|是| I[并联发起危作申请<br/>仅关联平台单号与状态]
+  H -->|否| J[等待计划业务生效]
+  I --> J
+  J --> K{不停机小修且免窗口?}
+  K -->|否| L[申请作业窗口]
+  L --> M[中控同意作业]
+  K -->|是| N[免窗口留痕]
+  M --> O{危作已通过或不需要?}
+  N --> O
+  O -->|否| O1[禁止开工]
+  O -->|是| P[维修派工开工<br/>一计划一派工]
+  P --> Q[撰写维修报告]
+  Q --> R{故障已根治?}
+  R -->|否| S[阶段停工挂起]
+  S --> T[再建下一条维修计划]
+  T --> D
+  R -->|是| U[中控确认维修完毕]
+  U --> V[终验关单 · 运行状态恢复]
+  V --> Z2([故障已完工])
+      </pre>
+    </div>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 class="text-sm font-semibold text-slate-900">正常流程</h2>
+        <p class="mt-2 text-sm text-slate-600">确认成立 → 一单计划 → 窗口/免窗口 → 一次派工 → 中控终验关单。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 class="text-sm font-semibold text-slate-900">边界情况</h2>
+        <p class="mt-2 text-sm text-slate-600">多模板命中人工选一；免窗口仍留痕；计划已派工不可作废。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 class="text-sm font-semibold text-slate-900">异常兜底</h2>
+        <p class="mt-2 text-sm text-slate-600">未确认禁建计划；危作未过/无窗口禁开工；未根治禁终验。</p>
+      </div>
+    </section>
+
+    <p class="mt-6 text-sm">
+      <a class="text-teal-700 hover:underline" href="flow_index.html">返回流程图入口</a>
+      <span class="text-slate-300"> · </span>
+      <a class="text-teal-700 hover:underline" href="flow_repair_swimlane.html">职能泳道图</a>
+    </p>
+  </div>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#f8fafc",
+        primaryTextColor: "#0f172a",
+        primaryBorderColor: "#64748b",
+        lineColor: "#64748b",
+        secondaryColor: "#f1f5f9",
+        tertiaryColor: "#ffffff",
+        fontFamily: "-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"
+      },
+      flowchart: { curve: "basis", htmlLabels: true, padding: 12 }
+    });
+  </script>
+</body>
+</html>

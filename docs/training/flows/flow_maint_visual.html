@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 36px 40px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#fff;color:#0f172a}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;max-width:920px}
+.legend{margin-top:18px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;max-width:920px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:980px;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:4px 0}
+.col{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{min-width:200px;max-width:280px;padding:10px 14px;border:1.5px solid #0f766e;border-radius:10px;background:#f0fdfa;text-align:center;font-size:13px;line-height:1.45;font-weight:600}
+.node.start,.node.end{border-radius:22px;background:#ccfbf1}
+.node.decision{transform:none;border-radius:8px;background:#fff7ed;border-color:#b45309;max-width:300px}
+.node.warn{background:#ffedd5;border-color:#b45309}
+.node.danger{background:#fee2e2;border-color:#b91c1c}
+.node.mute{background:#f1f5f9;border-color:#64748b;border-style:dashed;font-weight:500}
+.node.plain{background:#fff;border-color:#94a3b8}
+.arrow{color:#64748b;font-size:18px;line-height:1;padding:2px 0}
+.branch{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%}
+.branch .arm{display:flex;flex-direction:column;align-items:center;min-width:220px}
+.label{font-size:12px;color:#0f766e;font-weight:700;margin:2px 0 6px}
+.label.warn{color:#b45309}
+.label.danger{color:#b91c1c}
+.sub{font-size:11px;font-weight:500;color:#64748b;display:block;margin-top:2px}
+</style></head><body>
+<h1>保养业务流程图</h1>
+<p class="desc">主责：维保人员。通知（只读）→ 周期/专项计划 → 平台审批生效 → 派工 → 完工；周期保养回写下次保养日。</p>
+<div class="flow">
+<div class="node start">到达保养提醒条件</div><div class="arrow">↓</div>
+<div class="node">系统生成保养通知业务记录</div><div class="arrow">↓</div>
+<div class="node plain">保养通知列表只读查看</div><div class="arrow">↓</div>
+<div class="node plain">新增保养计划 · 选择正常运营设备</div><div class="arrow">↓</div>
+<div class="node decision">计划类型</div>
+<div class="branch">
+  <div class="arm"><div class="label">周期保养</div><div class="node plain">带出保养项目<span class="sub">回显上次验收日</span></div></div>
+  <div class="arm"><div class="label">专项保养</div><div class="node plain">专项保养项目</div></div>
+</div>
+<div class="arrow">↓ 汇合</div>
+<div class="node plain">填计划时间到分 · 人员可多选</div><div class="arrow">↓</div>
+<div class="node plain">保存或提交</div><div class="arrow">↓</div>
+<div class="node mute">平台审批承接</div><div class="arrow">↓</div>
+<div class="node decision">计划是否生效？</div>
+<div class="branch">
+  <div class="arm"><div class="label warn">否</div><div class="node plain">等待 / 查看状态 → 再判断</div></div>
+  <div class="arm"><div class="label">是</div><div class="node plain">保养完工选计划</div></div>
+</div>
+<div class="arrow">↓（生效后）</div>
+<div class="node plain">添加派工记录</div><div class="arrow">↓</div>
+<div class="node decision">派工时间校验</div>
+<div class="branch">
+  <div class="arm"><div class="label danger">交叉或早于生效</div><div class="node danger">拦截提示 → 改时间</div></div>
+  <div class="arm"><div class="label">通过</div><div class="node plain">完工验收确认</div></div>
+</div>
+<div class="arrow">↓（通过后）</div>
+<div class="node decision">是否周期保养？</div>
+<div class="branch">
+  <div class="arm">
+    <div class="label">是</div>
+    <div class="node">验收日+周期回写下次保养</div><div class="arrow">↓</div>
+    <div class="node plain">可能生成后续保养通知</div><div class="arrow">↓</div>
+    <div class="node end">周期保养闭环</div>
+  </div>
+  <div class="arm">
+    <div class="label warn">专项</div>
+    <div class="node warn">不回写下次保养</div><div class="arrow">↓</div>
+    <div class="node warn end" style="border-radius:22px">专项保养闭环</div>
+  </div>
+</div>
+</div>
+<div class="legend">要点：通知页不能手工新增；未生效不能完工；派工时段不可交叉；专项不回写下次保养。</div>
+</body></html>

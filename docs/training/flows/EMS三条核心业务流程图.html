@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMS 核心业务流程图 · 宣贯用</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body {
+      margin: 0; padding: 24px 32px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f8fafc; color: #0f172a;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .meta { color: #64748b; font-size: 13px; margin-bottom: 28px; }
+    section {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 20px 24px 28px; margin-bottom: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.04);
+      page-break-inside: avoid;
+    }
+    h2 { font-size: 18px; margin: 0 0 6px; color: #0f766e; }
+    .desc { color: #475569; font-size: 13px; margin: 0 0 16px; line-height: 1.6; }
+    .mermaid { display: flex; justify-content: center; }
+    .legend { margin-top: 12px; font-size: 12px; color: #64748b; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <h1>智能设备管理 EMS · 三条核心业务流程图</h1>
+  <p class="meta">宣贯专用 · v1.0.0 · 不含基础配置 · 审批由统一平台承接</p>
+
+  <section id="flow-inspect">
+    <h2>一、点巡检业务流程图</h2>
+    <p class="desc">主责：巡检文员（企微扫码为主）。区域建码 → 现场录入 → 正常闭环 / 异常留证；异常且「立即维修」联动故障通知。</p>
+    <pre class="mermaid">
+flowchart TD
+  A([开始]) --> B[选择状态正常的运营设备]
+  B --> C[新增点巡检区域<br/>区域编号唯一 / 可映射老系统]
+  C --> D[保存并生成区域二维码<br/>新增后永久不变]
+  D --> E[预览下载或打包下载<br/>压缩包:点巡检二维码+日期<br/>图片:设备名称+区域名称]
+  E --> F[现场张贴区域码]
+  F --> G{录入入口}
+  G -->|企微工作台| H[扫码识别区域]
+  G -->|PC 点巡检记录| I[选择已启用区域]
+  H --> J[按启用中的点巡检标准<br/>逐项填写检查结果]
+  I --> J
+  J --> K{是否全部检查项正常?}
+  K -->|是| L[可按需填写说明/照片<br/>非必填]
+  L --> M[保存或提交]
+  M --> N([巡检正常闭环])
+  K -->|任一项异常| O[整单判定为异常]
+  O --> P[必须上传现场照片<br/>支持多张图片]
+  P --> Q[必须填写维修建议]
+  Q --> R{维修建议是否为<br/>立即维修?}
+  R -->|是| S[系统沉淀故障通知<br/>业务记录只读]
+  S --> T[前往故障报修<br/>进入维修业务线]
+  T --> U([转维修流程])
+  R -->|否| V[保存或提交异常记录]
+  V --> W([异常巡检留痕结束])
+  M -.->|如需审批| X[[平台审批承接]]
+  V -.->|如需审批| X
+
+  style A fill:#ccfbf1,stroke:#0f766e
+  style N fill:#ccfbf1,stroke:#0f766e
+  style W fill:#ffedd5,stroke:#b45309
+  style U fill:#fee2e2,stroke:#b91c1c
+  style D fill:#f0fdfa,stroke:#0f766e
+  style P fill:#ffedd5,stroke:#b45309
+  style Q fill:#ffedd5,stroke:#b45309
+  style S fill:#fee2e2,stroke:#b91c1c
+  style X fill:#f1f5f9,stroke:#64748b,stroke-dasharray: 4 3
+    </pre>
+    <div class="legend">
+      关键：菱形=判断；虚线框=平台审批（本场不演示）。有巡检记录的区域不可删除。标准如何配置见手册 3.1，本图不展开。
+    </div>
+  </section>
+
+  <section id="flow-maint">
+    <h2>二、保养业务流程图</h2>
+    <p class="desc">主责：维保人员。通知（只读）→ 周期/专项计划 → 平台审批生效 → 派工 → 完工；周期保养回写下次保养日。</p>
+    <pre class="mermaid">
+flowchart TD
+  A([到达保养提醒条件]) --> B[系统生成保养通知<br/>业务汇总记录]
+  B --> C[打开保养通知列表<br/>只读查看详情]
+  C --> D[前往保养计划新增]
+  D --> E[选择正常状态运营设备]
+  E --> F{计划类型}
+  F -->|周期保养| G[带出保养项目<br/>回显上次验收日]
+  F -->|专项保养| H[带出/维护保养项目<br/>专项任务]
+  G --> I[填写计划时间精确到分<br/>保养人员/通知人员可多选]
+  H --> I
+  I --> J[保存或提交保养计划]
+  J --> K[[平台审批承接]]
+  K --> L{计划是否业务生效?}
+  L -->|否| M[等待审批 / 查看状态]
+  M --> L
+  L -->|是| N[进入保养完工]
+  N --> O[选择已生效且未完工计划]
+  O --> P[添加派工记录<br/>作业时间/作业人员]
+  P --> Q{校验派工时间}
+  Q -->|早于计划生效<br/>或时段交叉| R[拦截提示<br/>作业时间存在交叉等]
+  R --> P
+  Q -->|通过| S[派工项目默认完成<br/>可查看明细]
+  S --> T[填写完工验收并确认]
+  T --> U{是否周期保养?}
+  U -->|是| V[按验收日+周期<br/>回写下次保养日期]
+  V --> W[可能生成后续<br/>保养通知记录]
+  W --> X([周期保养闭环])
+  U -->|专项| Y[不回写下次保养]
+  Y --> Z([专项保养闭环])
+
+  style A fill:#ccfbf1,stroke:#0f766e
+  style B fill:#f0fdfa,stroke:#0f766e
+  style C fill:#f8fafc,stroke:#94a3b8
+  style K fill:#f1f5f9,stroke:#64748b,stroke-dasharray: 4 3
+  style R fill:#fee2e2,stroke:#b91c1c
+  style V fill:#ccfbf1,stroke:#0f766e
+  style X fill:#ccfbf1,stroke:#0f766e
+  style Z fill:#ffedd5,stroke:#b45309
+    </pre>
+    <div class="legend">
+      要点：保养通知页不能手工新增；未生效计划不能走完工；同一计划下派工时段不可交叉；专项保养完工不回写下次保养。
+    </div>
+  </section>
+
+  <section id="flow-repair">
+    <h2>三、维修业务流程图</h2>
+    <p class="desc">主责：维保人员。巡检联动或手工报修 → 计划（可多条）→ 派工（一计划一次）→ 完工（一故障一次）。</p>
+    <pre class="mermaid">
+flowchart TD
+  A([故障发现]) --> B{入口来源}
+  B -->|点巡检异常且<br/>立即维修| C[故障通知列表<br/>只读汇总]
+  C --> D[前往故障报修]
+  B -->|现场直接报修| D
+  D --> E[选择正常运营设备<br/>填发生时间/类型/严重程度/描述]
+  E --> F[保存故障报修单<br/>发生时间精确到分且早于当前]
+  F --> G[故障状态: 待计划]
+  G --> H[新增维修计划<br/>计划时间须晚于报修时间]
+  H --> I[保存或提交]
+  I --> J[[平台审批承接]]
+  J --> K{该故障是否还需<br/>其他计划?}
+  K -->|是 一故障多计划| H
+  K -->|否| L{计划是否生效<br/>且故障未完工?}
+  L -->|否| M[等待生效]
+  M --> L
+  L -->|是| N[维修派工新增<br/>一计划仅一次派工]
+  N --> O{是否作废计划?}
+  O -->|无派工| P[允许作废计划]
+  O -->|已有派工| Q[拦截: 存在派工记录<br/>无法作废]
+  N --> R[全部计划派工完成<br/>或达到可验收条件]
+  R --> S[维修完工新增<br/>回显该故障全部计划与派工]
+  S --> T{该故障是否<br/>已完工过?}
+  T -->|是| U[拦截: 一故障仅一次完工]
+  T -->|否| V[填写验收结论并确认]
+  V --> W[故障状态: 已完工]
+  W --> X[设备运行状态按规则恢复]
+  X --> Y([维修闭环结束])
+  F -.->|删除报修| Z{是否存在关联计划?}
+  Z -->|有| AA[不可删除]
+  Z -->|无| AB[允许删除]
+
+  style A fill:#fee2e2,stroke:#b91c1c
+  style C fill:#f8fafc,stroke:#94a3b8
+  style J fill:#f1f5f9,stroke:#64748b,stroke-dasharray: 4 3
+  style Q fill:#fee2e2,stroke:#b91c1c
+  style U fill:#fee2e2,stroke:#b91c1c
+  style AA fill:#fee2e2,stroke:#b91c1c
+  style Y fill:#ccfbf1,stroke:#0f766e
+  style H fill:#f0fdfa,stroke:#0f766e
+  style N fill:#ffedd5,stroke:#b45309
+  style V fill:#ccfbf1,stroke:#0f766e
+    </pre>
+    <div class="legend">
+      硬规则：一故障多计划 · 一计划一派工 · 一故障一完工。故障通知不能代替报修单。状态链：待计划 → 待维修 → 待派工 → 待验收 → 已完工。
+    </div>
+  </section>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#f0fdfa',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#0f766e',
+        lineColor: '#64748b',
+        secondaryColor: '#f8fafc',
+        tertiaryColor: '#fff',
+        fontFamily: '-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif'
+      },
+      flowchart: { curve: 'basis', htmlLabels: true, padding: 12 }
+    });
+  </script>
+</body>
+</html>

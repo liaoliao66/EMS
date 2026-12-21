@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>智能设备管理 EMS · 核心业务流程宣贯 v1.0.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #0f766e;
+      --brand-soft: #ccfbf1;
+      --warn: #b45309;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #0b1220; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .deck { height: 100vh; display: flex; flex-direction: column; }
+    .slides { flex: 1; position: relative; overflow: hidden; }
+    .slide {
+      display: none;
+      position: absolute; inset: 0;
+      padding: 3.5rem 4rem 4.5rem;
+      background: linear-gradient(165deg, #f8fafc 0%, #eef2f7 55%, #e8eef5 100%);
+      overflow: auto;
+    }
+    .slide.active { display: block; animation: fade .22s ease; }
+    @keyframes fade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .bar {
+      height: 48px; background: #0f172a; color: #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.25rem; font-size: .875rem; flex-shrink: 0;
+    }
+    .bar button {
+      background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+      border-radius: .5rem; padding: .35rem .75rem; cursor: pointer;
+    }
+    .bar button:hover { background: #334155; }
+    .bar button:disabled { opacity: .4; cursor: not-allowed; }
+    h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -.02em; margin: 0 0 .75rem; }
+    h2 { font-size: 1.75rem; font-weight: 700; margin: 0 0 1rem; }
+    .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      padding: 1.1rem 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,.04);
+    }
+    .tag {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      padding: .15rem .55rem; border-radius: .4rem; background: var(--brand-soft); color: var(--brand);
+    }
+    .tag-warn { background: #ffedd5; color: var(--warn); }
+    .tag-mute { background: #f1f5f9; color: #475569; }
+    .flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+    }
+    .flow .node {
+      background: #fff; border: 1px solid var(--line); border-radius: .75rem;
+      padding: .55rem .9rem; font-weight: 600; font-size: .95rem;
+    }
+    .flow .node.hl { border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
+    .flow .arr { color: #94a3b8; }
+    table.plain { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    table.plain th, table.plain td {
+      border: 1px solid var(--line); padding: .65rem .8rem; text-align: left; vertical-align: top;
+      background: #fff;
+    }
+    table.plain th { background: #f1f5f9; font-weight: 600; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .note {
+      margin-top: 1.25rem; padding: .85rem 1rem; border-left: 4px solid var(--brand);
+      background: #f0fdfa; border-radius: 0 .75rem .75rem 0; color: #134e4a; font-size: .95rem;
+    }
+    .warn-box {
+      margin-top: 1rem; padding: .85rem 1rem; border-left: 4px solid var(--warn);
+      background: #fff7ed; border-radius: 0 .75rem .75rem 0; color: #9a3412; font-size: .95rem;
+    }
+    ul.clean { margin: 0; padding-left: 1.2rem; }
+    ul.clean li { margin: .35rem 0; }
+    .blank {
+      display: inline-block; min-width: 10rem; border-bottom: 1px dashed #94a3b8;
+      color: #94a3b8; padding: 0 .25rem;
+    }
+    @media (max-width: 960px) {
+      .slide { padding: 1.5rem; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="slides" id="slides">
+
+      <!-- 0 -->
+      <section class="slide active" data-title="封面">
+        <div class="tag">智能设备管理 EMS · v1.0.0</div>
+        <h1 style="margin-top:1.5rem">核心业务流程宣贯</h1>
+        <p class="sub">只讲日常怎么转：在场设备 → 点巡检 → 保养 → 维修。基础配置不讲，现场以系统演示为准。</p>
+        <div class="grid-2" style="max-width:720px;margin-top:2rem">
+          <div class="card">
+            <div class="text-slate-500 text-sm mb-1">宣贯时间</div>
+            <div class="font-semibold">待定</div>
+          </div>
+          <div class="card">
+            <div class="text-slate-500 text-sm mb-1">主持人 / 主讲</div>
+            <div class="font-semibold">待定</div>
+          </div>
+          <div class="card">
+            <div class="text-slate-500 text-sm mb-1">面向对象</div>
+            <div class="font-semibold">设备部部长 · 维保人员 · 巡检文员</div>
+          </div>
+          <div class="card">
+            <div class="text-slate-500 text-sm mb-1">配套材料</div>
+            <div class="font-semibold">用户操作手册 v1.0.0（会后查阅）</div>
+          </div>
+        </div>
+        <div class="note">操作细节现场开系统演示；本页资料只保留功能介绍与流程。</div>
+      </section>
+
+      <!-- 1 -->
+      <section class="slide" data-title="今日目标">
+        <h2>今日目标</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="tag mb-2">目标 1</div>
+            <div class="font-semibold mb-1">讲清业务怎么转</div>
+            <p class="text-slate-600 text-sm m-0">能说出四条主链：在场设备、点巡检、保养、维修如何衔接。</p>
+          </div>
+          <div class="card">
+            <div class="tag mb-2">目标 2</div>
+            <div class="font-semibold mb-1">对上自己的活</div>
+            <p class="text-slate-600 text-sm m-0">部长管什么、维保做什么、巡检文员扫什么，当场对齐。</p>
+          </div>
+          <div class="card">
+            <div class="tag mb-2">目标 3</div>
+            <div class="font-semibold mb-1">记住易错点</div>
+            <p class="text-slate-600 text-sm m-0">异常必拍照、二维码不变、派工时间不交叉、提交后走平台审批。</p>
+          </div>
+        </div>
+        <div class="warn-box" style="margin-top:1.5rem">
+          <strong>本场不讲：</strong>设备清单、保养标准、点巡检标准、参数配置；消息中心、审批节点、角色权限（由统一平台承接）。被问到配置时：见操作手册第 3.1 节。
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide" data-title="系统边界">
+        <h2>系统边界与入口</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="font-semibold mb-2"><i class="fa-solid fa-desktop text-teal-700 mr-2"></i>PC 端</div>
+            <ul class="clean text-slate-700">
+              <li>运营设备、点巡检、保养、维修、运行、租赁报废等</li>
+              <li>访问地址：<span class="blank">（自行填写）</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="font-semibold mb-2"><i class="fa-brands fa-weixin text-teal-700 mr-2"></i>企业微信 H5</div>
+            <ul class="clean text-slate-700">
+              <li>工作台入口 → 扫码点巡检</li>
+              <li>入口：<span class="blank">（自行填写）</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <div class="font-semibold mb-2">与平台的分工（一句话）</div>
+          <p class="text-slate-700 m-0">EMS 管业务单据与现场数据；站内消息、待办、审批流转由公司统一内部平台承接。租赁 / 报废 / 处置 / 保养计划等：<strong>保存或提交后由平台审批</strong>，本场不演示审批页。</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide" data-title="角色对照">
+        <h2>谁用 · 用哪端 · 管什么</h2>
+        <table class="plain">
+          <thead>
+            <tr>
+              <th style="width:18%">角色</th>
+              <th style="width:18%">主要入口</th>
+              <th>日常重点</th>
+              <th style="width:22%">本场不必深挖</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>设备部部长</strong></td>
+              <td>PC</td>
+              <td>看在场设备与业务闭环是否跑通；关注报废/处置/租赁等退出类单据与整体进度</td>
+              <td>现场扫码录入细节</td>
+            </tr>
+            <tr>
+              <td><strong>维保人员</strong></td>
+              <td>PC</td>
+              <td>保养通知 → 计划 → 派工完工；故障报修 → 计划 → 派工 → 完工</td>
+              <td>主数据配置</td>
+            </tr>
+            <tr>
+              <td><strong>巡检文员</strong></td>
+              <td>企微 H5 为主，PC 为辅</td>
+              <td>扫区域码录入点巡检；正常提交；异常必填内容并上传现场照片</td>
+              <td>保养计划、报废处置</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note">角色以现场组织为准；若与系统账号映射不一致，会后按实际分工微调。</div>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide" data-title="总览">
+        <h2>一张图看懂核心业务</h2>
+        <p class="sub">设备已在场之后，贴区域码才能巡检；巡检异常可进维修；保养到期走计划再完工。</p>
+        <div class="card" style="padding:1.5rem">
+          <div class="flow" style="justify-content:center; margin-bottom:1.25rem">
+            <span class="node hl">运营设备在场</span>
+            <span class="arr"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="node">点巡检区域贴码</span>
+            <span class="arr"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="node hl">扫码 / PC 点巡检</span>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="box-shadow:none;background:#f8fafc">
+              <div class="tag mb-2">保养链</div>
+              <div class="flow">
+                <span class="node">保养通知</span><span class="arr">→</span>
+                <span class="node">计划</span><span class="arr">→</span>
+                <span class="node">派工</span><span class="arr">→</span>
+                <span class="node hl">完工</span>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;background:#f8fafc">
+              <div class="tag mb-2">维修链</div>
+              <div class="flow">
+                <span class="node">故障通知/报修</span><span class="arr">→</span>
+                <span class="node">计划</span><span class="arr">→</span>
+                <span class="node">派工</span><span class="arr">→</span>
+                <span class="node hl">完工</span>
+              </div>
+            </div>
+          </div>
+          <div class="flow" style="margin-top:1.25rem; justify-content:center">
+            <span class="node">投保 / 理赔</span>
+            <span class="node">租赁</span>
+            <span class="node">报废 / 处置</span>
+            <span class="node">加油记录</span>
+            <span class="tag-mute tag ml-2">旁路业务，压缩了解</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide" data-title="功能地图">
+        <h2>主要功能介绍（业务侧）</h2>
+        <table class="plain">
+          <thead>
+            <tr><th>模块</th><th>功能</th><th>一句话</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2">设备运营</td><td>运营设备</td><td>管理在场设备实例；三步新增、二维码、复制、退租</td></tr>
+            <tr><td>投保 / 理赔 / 租赁 / 报废 / 处置</td><td>保险与退出类单据；部分提交后走平台审批</td></tr>
+            <tr><td rowspan="2">点巡检</td><td>点巡检区域</td><td>划分区域并生成区域二维码（永久不变）</td></tr>
+            <tr><td>点巡检记录 + 企微扫码</td><td>录入正常/异常结果；异常须上传现场照片</td></tr>
+            <tr><td rowspan="3">保养</td><td>保养通知</td><td>系统生成的到期提醒（业务侧只读）</td></tr>
+            <tr><td>保养计划</td><td>周期 / 专项计划；保存提交后平台审批</td></tr>
+            <tr><td>保养完工</td><td>派工登记与完工验收</td></tr>
+            <tr><td rowspan="5">维修</td><td>故障通知</td><td>巡检「立即维修」等触发的提醒（只读）</td></tr>
+            <tr><td>故障报修</td><td>登记报修单，驱动后续计划/派工/完工</td></tr>
+            <tr><td>维修计划</td><td>一故障可多计划</td></tr>
+            <tr><td>维修派工</td><td>一计划一次派工</td></tr>
+            <tr><td>维修完工</td><td>一故障一次完工验收</td></tr>
+            <tr><td>运行</td><td>加油记录</td><td>登记设备加油情况</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide" data-title="流程1-在场">
+        <h2>流程① 运营设备在场</h2>
+        <p class="sub">业务起点：设备进场建档后，才有后续巡检、保养、维修。</p>
+        <div class="flow" style="margin-bottom:1.25rem">
+          <span class="node">选择已有清单</span><span class="arr">→</span>
+          <span class="node hl">三步新增在场设备</span><span class="arr">→</span>
+          <span class="node">生成设备二维码</span><span class="arr">→</span>
+          <span class="node">日常查看 / 复制 / 退租</span>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="tag mb-2">正常</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>引用已有设备清单完成建档</li>
+              <li>编号唯一，状态正常</li>
+              <li>二维码新增后永久不变</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="tag-mute tag mb-2">边界</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>可复制出新在场设备</li>
+              <li>租赁来源设备可退租</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="tag-warn tag mb-2">异常 / 拦截</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>编号重复不可保存</li>
+              <li>非租赁设备无退租入口</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">清单从哪来、怎么改 → 本场不讲，见手册 3.1；演示时只说「选已有设备」。</div>
+      </section>
+
+      <!-- 7 巡检详细 -->
+      <section class="slide" data-title="巡检-流程图">
+        <h2>点巡检 · 业务流程图</h2>
+        <p class="sub">先看图，再对照系统演示。完整可交互版见 flows 目录。</p>
+        <div class="card" style="padding:.5rem;text-align:center">
+          <img src="flows/images/flow_点巡检.png" alt="点巡检业务流程图" style="max-height:72vh;max-width:100%;object-fit:contain" />
+        </div>
+      </section>
+
+      <section class="slide" data-title="巡检-构成与步骤">
+        <h2>点巡检 · 功能与步骤</h2>
+        <p class="sub">主责：巡检文员（企微扫码）；维保/部长可在 PC 查看。异常可联动维修。</p>
+        <table class="plain" style="margin-bottom:1rem">
+          <thead><tr><th>功能</th><th>做什么</th><th>谁常用</th></tr></thead>
+          <tbody>
+            <tr><td>点巡检区域</td><td>划区域、生成区域二维码并张贴</td><td>建码：部长/维保；用码：巡检文员</td></tr>
+            <tr><td>点巡检记录（PC）</td><td>按区域与检查项录正常/异常</td><td>巡检文员、维保</td></tr>
+            <tr><td>企微扫码</td><td>工作台扫区域码现场录入</td><td>巡检文员主入口</td></tr>
+          </tbody>
+        </table>
+        <div class="card">
+          <div class="font-semibold mb-2">端到端</div>
+          <div class="flow" style="font-size:.9rem">
+            <span class="node">选在场设备建区域</span><span class="arr">→</span>
+            <span class="node hl">出码（永久不变）</span><span class="arr">→</span>
+            <span class="node">贴码 / 打包下载</span><span class="arr">→</span>
+            <span class="node">扫码或 PC 填项</span><span class="arr">→</span>
+            <span class="node hl">正常提交 / 异常+照片+维修建议</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-3 mb-0">异常且建议「立即维修」→ 沉淀故障通知 → 再去故障报修。</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="巡检-规则">
+        <h2>点巡检 · 规则与场景</h2>
+        <div class="grid-3">
+          <div class="card"><div class="tag mb-2">正常</div><p class="text-sm text-slate-700 m-0">区域已启用；全部检查项正常；内容/照片非必填；快速提交。</p></div>
+          <div class="card"><div class="tag-mute tag mb-2">边界</div><p class="text-sm text-slate-700 m-0">同区域可多次巡检；PC/企微均可；有记录的区域不可删。</p></div>
+          <div class="card"><div class="tag-warn tag mb-2">异常兜底</div><p class="text-sm text-slate-700 m-0">任一项异常=整单异常；无照片不可提交；维修建议必填。</p></div>
+        </div>
+        <div class="warn-box">
+          <strong>必记：</strong>区域码永久不变 · 异常必须照片+维修建议 · 「立即维修」才进故障通知 · 标准配置本场不讲
+        </div>
+      </section>
+
+      <!-- 8 保养详细 -->
+      <section class="slide" data-title="保养-流程图">
+        <h2>保养 · 业务流程图</h2>
+        <div class="card" style="padding:.5rem;text-align:center">
+          <img src="flows/images/flow_保养.png" alt="保养业务流程图" style="max-height:72vh;max-width:100%;object-fit:contain" />
+        </div>
+      </section>
+
+      <section class="slide" data-title="保养-构成与流程">
+        <h2>流程③ 保养 · 功能与端到端</h2>
+        <p class="sub">主责：维保人员。通知只读 → 计划 → 派工完工；周期保养回写下次保养日。</p>
+        <table class="plain" style="margin-bottom:1rem">
+          <thead><tr><th>功能</th><th>做什么</th><th>关键点</th></tr></thead>
+          <tbody>
+            <tr><td>保养通知</td><td>只读汇总到期提醒业务记录</td><td>不能手工新增；看完去建计划</td></tr>
+            <tr><td>保养计划</td><td>周期保养 / 专项保养</td><td>提交后平台审批；时间精确到分</td></tr>
+            <tr><td>保养完工</td><td>派工登记 + 完工验收</td><td>派工时间不可交叉</td></tr>
+          </tbody>
+        </table>
+        <div class="card">
+          <div class="flow" style="font-size:.88rem">
+            <span class="node">保养通知</span><span class="arr">→</span>
+            <span class="node">建计划（周期/专项）</span><span class="arr">→</span>
+            <span class="node">平台审批生效</span><span class="arr">→</span>
+            <span class="node hl">派工</span><span class="arr">→</span>
+            <span class="node hl">完工验收</span><span class="arr">→</span>
+            <span class="node">周期：回写下次保养</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="保养-规则">
+        <h2>保养 · 周期对比与规则</h2>
+        <table class="plain" style="margin-bottom:1rem">
+          <thead><tr><th>对比</th><th>周期保养</th><th>专项保养</th></tr></thead>
+          <tbody>
+            <tr><td>用途</td><td>按周期例行</td><td>临时/专项</td></tr>
+            <tr><td>完工回写下次保养</td><td>是（验收日+周期）</td><td>否</td></tr>
+            <tr><td>后续通知</td><td>可能继续生成</td><td>不按周期回写驱动</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-3">
+          <div class="card"><div class="tag mb-2">正常</div><p class="text-sm m-0 text-slate-700">通知→计划→生效→派工→完工</p></div>
+          <div class="card"><div class="tag-mute tag mb-2">边界</div><p class="text-sm m-0 text-slate-700">同设备可多计划；上次保养日回显最近验收日</p></div>
+          <div class="card"><div class="tag-warn tag mb-2">拦截</div><p class="text-sm m-0 text-slate-700">未生效不能完工；派工时段交叉拦截</p></div>
+        </div>
+        <div class="note">派工作业时间须晚于计划生效时间；同一计划下各派工时段不可交叉。</div>
+      </section>
+
+      <!-- 9 维修详细 -->
+      <section class="slide" data-title="维修-流程图">
+        <h2>维修 · 业务流程图</h2>
+        <div class="card" style="padding:.5rem;text-align:center">
+          <img src="flows/images/flow_维修.png" alt="维修业务流程图" style="max-height:72vh;max-width:100%;object-fit:contain" />
+        </div>
+      </section>
+
+      <section class="slide" data-title="维修-构成与流程">
+        <h2>流程④ 维修 · 功能与端到端</h2>
+        <p class="sub">主责：维保。入口可以是巡检「立即维修」或手工报修。</p>
+        <table class="plain" style="margin-bottom:1rem">
+          <thead><tr><th>功能</th><th>关键点</th></tr></thead>
+          <tbody>
+            <tr><td>故障通知</td><td>只读；巡检异常+立即维修沉淀；引导去报修</td></tr>
+            <tr><td>故障报修</td><td>正式报修单；发生时间精确到分且早于当前</td></tr>
+            <tr><td>维修计划</td><td>一故障可多计划；无派工可作废，有派工不可作废</td></tr>
+            <tr><td>维修派工</td><td>一计划仅一次派工</td></tr>
+            <tr><td>维修完工</td><td>一故障仅一次完工；回显全部计划与派工</td></tr>
+          </tbody>
+        </table>
+        <div class="card text-sm text-slate-700">
+          <strong>路径 A：</strong>巡检异常+立即维修 → 故障通知 → 报修　　
+          <strong>路径 B：</strong>直接故障报修<br/>
+          <strong>共同后续：</strong>计划（可多条）→ 派工（一计划一次）→ 完工验收（一故障一次）→ 已完工
+        </div>
+      </section>
+
+      <section class="slide" data-title="维修-规则">
+        <h2>维修 · 硬规则与状态</h2>
+        <table class="plain" style="margin-bottom:1rem">
+          <thead><tr><th>硬规则</th><th>含义</th><th>违反时</th></tr></thead>
+          <tbody>
+            <tr><td>一故障 · 多计划</td><td>可拆多条计划</td><td>允许（正常拆分）</td></tr>
+            <tr><td>一计划 · 一派工</td><td>每条计划只派一次</td><td>不可重复派工</td></tr>
+            <tr><td>一故障 · 一完工</td><td>每个故障验收一次</td><td>不可重复完工</td></tr>
+          </tbody>
+        </table>
+        <div class="note">状态口头链：待计划 → 待维修 → 待派工 → 待验收 → 已完工。计划时间须晚于报修时间；已派工计划不可作废。</div>
+        <div class="warn-box">故障通知页不能代替报修；必须落到故障报修单后才能做计划。</div>
+      </section>
+
+      <!-- 10 -->
+      <section class="slide" data-title="旁路业务">
+        <h2>旁路业务（压缩了解）</h2>
+        <p class="sub">与主闭环并行，现场演示点到菜单即可，不展开操作细节。</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="font-semibold mb-2">投保 / 理赔</div>
+            <p class="text-sm text-slate-700 m-0">对正常在场设备登记投保；理赔挂靠投保单号。</p>
+          </div>
+          <div class="card">
+            <div class="font-semibold mb-2">租赁</div>
+            <p class="text-sm text-slate-700 m-0">登记租赁单据与协议；保存/提交后由平台审批承接。</p>
+          </div>
+          <div class="card">
+            <div class="font-semibold mb-2">报废 / 处置</div>
+            <p class="text-sm text-slate-700 m-0">自有设备退出类申请；提交后平台审批。部长侧重点关注。</p>
+          </div>
+          <div class="card">
+            <div class="font-semibold mb-2">加油记录</div>
+            <p class="text-sm text-slate-700 m-0">登记设备加油情况，运行侧日常台账。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="slide" data-title="易错点">
+        <h2>现场必记 · 易错清单</h2>
+        <table class="plain">
+          <thead><tr><th>场景</th><th>正确做法</th><th>系统表现</th></tr></thead>
+          <tbody>
+            <tr><td>运营设备 / 区域二维码</td><td>新增成功后永久不变</td><td>不要期望改码</td></tr>
+            <tr><td>异常点巡检</td><td>填内容 + 上传现场照片</td><td>否则无法提交</td></tr>
+            <tr><td>保养派工</td><td>同一设备作业时间不交叉</td><td>时间交叉拦截</td></tr>
+            <tr><td>维修计划作废</td><td>未派工才可作废</td><td>已派工不可作废</td></tr>
+            <tr><td>退租</td><td>仅租赁来源设备</td><td>非租赁无入口</td></tr>
+            <tr><td>租赁 / 报废 / 处置 / 保养计划</td><td>保存或提交后等平台审批</td><td>本场不演示审批页</td></tr>
+            <tr><td>被问「标准 / 清单怎么配」</td><td>指向手册 3.1</td><td>本场不展开</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 12 -->
+      <section class="slide" data-title="角色怎么干">
+        <h2>按角色怎么干（带走页）</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="tag mb-2">设备部部长</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>确认在场设备台账完整</li>
+              <li>抽查巡检 / 保养 / 维修是否闭环</li>
+              <li>关注租赁、报废、处置单据进度</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="tag mb-2">维保人员</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>处理保养通知，做计划与完工</li>
+              <li>处理故障通知或报修</li>
+              <li>盯计划 → 派工 → 完工四段</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="tag mb-2">巡检文员</div>
+            <ul class="clean text-sm text-slate-700">
+              <li>企微扫区域码做点巡检</li>
+              <li>正常快速提交</li>
+              <li>异常必须拍照留证</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">现场演示顺序建议：在场设备 → 区域码 → 企微扫码（正常/异常）→ 保养一条链 → 维修一条链。</div>
+      </section>
+
+      <!-- 13 -->
+      <section class="slide" data-title="会后">
+        <h2>会后材料与答疑</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="font-semibold mb-2">查阅</div>
+            <ul class="clean text-slate-700">
+              <li>用户操作手册 v1.0.0（业务章节从 3.2 起）</li>
+              <li>本宣贯一页纸总览（会后发放）</li>
+              <li>PC 地址：<span class="blank">（自行填写）</span></li>
+              <li>企微入口：<span class="blank">（自行填写）</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="font-semibold mb-2">演示顺序备忘</div>
+            <ol class="text-slate-700 m-0 pl-5">
+              <li>运营设备建档与二维码</li>
+              <li>点巡检区域贴码</li>
+              <li>企微扫码正常 / 异常</li>
+              <li>保养：通知 → 计划 → 派工完工</li>
+              <li>维修：报修 → 计划 → 派工 → 完工</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.25rem;text-align:center;padding:2rem">
+          <div class="text-2xl font-bold mb-2">谢谢 · 开始现场演示 / 答疑</div>
+          <div class="text-slate-500">文档版本对齐产品 v1.0.0 · 基础配置不在本场范围</div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="bar">
+      <div>
+        <span id="pageLabel">1 / 14</span>
+        <span class="ml-3 text-slate-400" id="titleLabel">封面</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-xs mr-2">← → 或空格翻页 · F 全屏</span>
+        <button type="button" id="btnPrev" disabled>上一页</button>
+        <button type="button" id="btnNext">下一页</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    const pageLabel = document.getElementById('pageLabel');
+    const titleLabel = document.getElementById('titleLabel');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    function render() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      pageLabel.textContent = (i + 1) + ' / ' + slides.length;
+      titleLabel.textContent = slides[i].dataset.title || '';
+      btnPrev.disabled = i === 0;
+      btnNext.disabled = i === slides.length - 1;
+    }
+    function go(d) {
+      const n = i + d;
+      if (n < 0 || n >= slides.length) return;
+      i = n;
+      render();
+    }
+    btnPrev.addEventListener('click', () => go(-1));
+    btnNext.addEventListener('click', () => go(1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+      if (e.key === 'Home') { i = 0; render(); }
+      if (e.key === 'End') { i = slides.length - 1; render(); }
+      if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

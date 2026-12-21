@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 大型故障多计划示意</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .mermaid { display: flex; justify-content: center; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">大型故障 · 多计划 / 多派工 / 多停工</h1>
+    <p class="mt-2 text-sm text-slate-600">结论：同一故障单贯穿全程；每次进场对应「一条计划 + 一次派工 + 一个作业窗口」；只有中控终验才关单。</p>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <pre class="mermaid">
+flowchart TB
+  F[故障单 F-001<br/>状态:已确认]
+  F --> P1[计划1 · 拆检诊断]
+  P1 --> W1[窗口1 · 中控同意]
+  W1 --> D1[派工1 · 维修报告]
+  D1 --> S1[阶段停工<br/>待配件]
+  S1 --> P2[计划2 · 更换部件]
+  P2 --> W2[窗口2 · 中控同意]
+  W2 --> D2[派工2 · 维修报告]
+  D2 --> S2[阶段停工<br/>待联调]
+  S2 --> P3[计划3 · 联调验收准备]
+  P3 --> W3[窗口3 · 中控同意]
+  W3 --> D3[派工3 · 维修报告]
+  D3 --> OK{已根治?}
+  OK -->|是| FIN[中控确认维修完毕<br/>故障终验关单]
+  OK -->|否| PN[继续新建计划N...]
+  PN --> P2
+      </pre>
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-900">
+            <th class="py-2 pr-3">对象</th>
+            <th class="py-2 pr-3">基数</th>
+            <th class="py-2">说明</th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-600">
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">故障报修单</td><td class="py-2 pr-3">1</td><td class="py-2">主单不拆；过程状态可阶段停工</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">维修计划</td><td class="py-2 pr-3">1..N</td><td class="py-2">每阶段一条；可套方案模板</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">维修派工</td><td class="py-2 pr-3">每计划 1 次</td><td class="py-2">禁止同一计划二次派工</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-3">作业窗口</td><td class="py-2 pr-3">0..N</td><td class="py-2">默认同派工绑定；免窗口则留痕跳过</td></tr>
+          <tr><td class="py-2 pr-3">终验关单</td><td class="py-2 pr-3">1</td><td class="py-2">中控确认维修完毕，仅一次</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">正常</h2>
+        <p class="mt-2">三阶段修完 → 中控一次终验 → 运行状态恢复。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">边界</h2>
+        <p class="mt-2">待料期间故障保持未完工；船期变化可取消窗口，计划保留。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <h2 class="font-semibold text-slate-900">异常兜底</h2>
+        <p class="mt-2">试图对已派工计划再派工 → 拦截并提示新建计划。</p>
+      </div>
+    </section>
+
+    <p class="mt-6 text-sm">
+      <a class="text-teal-700 hover:underline" href="flow_index.html">返回流程图入口</a>
+      <span class="text-slate-300"> · </span>
+      <a class="text-teal-700 hover:underline" href="flow_repair_swimlane.html">职能泳道图</a>
+    </p>
+  </div>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#f8fafc",
+        primaryTextColor: "#0f172a",
+        primaryBorderColor: "#64748b",
+        lineColor: "#64748b",
+        fontFamily: "-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"
+      },
+      flowchart: { curve: "basis", htmlLabels: true, padding: 12 }
+    });
+  </script>
+</body>
+</html>

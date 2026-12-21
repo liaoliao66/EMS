@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 · 设备维修流程图入口</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="bg-slate-100 text-slate-800" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;">
+  <div class="mx-auto max-w-4xl px-4 py-10">
+    <p class="text-sm font-medium text-slate-500">智能设备管理 EMS · v1.2.0</p>
+    <h1 class="mt-1 text-2xl font-bold text-slate-900">设备维修 · 流程图入口</h1>
+    <p class="mt-2 text-sm text-slate-600">本版仅交付流程图，不生成业务原型页。推荐评审顺序：主流程 → 职能泳道 → 状态机 → 大型故障。</p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <a href="flow_business_overview.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-slate-800"><i class="fa-solid fa-sitemap text-slate-500"></i><span class="font-semibold">0. 完整业务流程图</span></div>
+        <p class="mt-2 text-sm text-slate-500">配置→建档→点巡检/保养/维修/运营旁路，标准主链路总图。</p>
+      </a>
+      <a href="flow_repair_process.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-slate-800"><i class="fa-solid fa-route text-slate-500"></i><span class="font-semibold">1. 维修主业务流程图</span></div>
+        <p class="mt-2 text-sm text-slate-500">报障→确认→模板/计划→危作→窗口→派工→终验，含正常分支说明。</p>
+      </a>
+      <a href="flow_repair_swimlane.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-slate-800"><i class="fa-solid fa-table-columns text-slate-500"></i><span class="font-semibold">2. 职能泳道图（标准）</span></div>
+        <p class="mt-2 text-sm text-slate-500">五列角色 SVG 泳道：报障人 / 设备管理员 / 维保 / 中控 / 维修人员。</p>
+      </a>
+      <a href="flow_repair_state.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-slate-800"><i class="fa-solid fa-circle-nodes text-slate-500"></i><span class="font-semibold">3. 故障状态机</span></div>
+        <p class="mt-2 text-sm text-slate-500">待确认→待计划→待窗口/待派工→作业中→阶段停工/待终验→已完工。</p>
+      </a>
+      <a href="flow_repair_large.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-slate-800"><i class="fa-solid fa-layer-group text-slate-500"></i><span class="font-semibold">4. 大型故障多计划示意</span></div>
+        <p class="mt-2 text-sm text-slate-500">一故障多计划、一计划一派工、多次停工窗口、一次终验关单。</p>
+      </a>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+      <p class="font-semibold text-slate-900">硬规则（已确认）</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li>任何人可报障；报修提交后运行状态立即「故障中」</li>
+        <li>仅设备管理员确认；驳回回滚运行状态</li>
+        <li>维修方案模板 → 计划草稿；危作仅关联平台单号/状态</li>
+        <li>一故障多计划；一计划一派工；中控确认完毕=终验关单</li>
+        <li>不停机小修可免窗口并留痕</li>
+      </ul>
+      <p class="mt-4 text-xs text-slate-500">
+        PRD：<a class="text-teal-700 hover:underline" href="../../../docs/versions/v1.2.0/prd.html">prd.html</a>
+        · <a class="text-teal-700 hover:underline" href="../index.html">返回版本入口</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

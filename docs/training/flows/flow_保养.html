@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body{margin:0;padding:28px 36px 40px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#0f172a;}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e;}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;}
+.mermaid{display:flex;justify-content:center;}
+.legend{margin-top:16px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;}
+</style></head><body>
+<h1>保养业务流程图</h1><p class='desc'>主责：维保人员。通知（只读）→ 周期/专项计划 → 平台审批生效 → 派工 → 完工；周期保养回写下次保养日。</p><pre class='mermaid'>
+
+flowchart TD
+  A([到达保养提醒条件]) --> B[系统生成保养通知业务记录]
+  B --> C[保养通知列表只读查看]
+  C --> D[新增保养计划]
+  D --> E[选择正常运营设备]
+  E --> F{计划类型}
+  F -->|周期保养| G[带出保养项目<br/>回显上次验收日]
+  F -->|专项保养| H[专项保养项目]
+  G --> I[填计划时间到分<br/>人员可多选]
+  H --> I
+  I --> J[保存或提交]
+  J --> K[[平台审批承接]]
+  K --> L{计划是否生效?}
+  L -->|否| M[等待 / 查看状态]
+  M --> L
+  L -->|是| N[保养完工选计划]
+  N --> O[添加派工记录]
+  O --> Q{派工时间校验}
+  Q -->|交叉或早于生效| R[拦截提示]
+  R --> O
+  Q -->|通过| S[完工验收确认]
+  S --> U{是否周期保养?}
+  U -->|是| V[验收日+周期回写下次保养]
+  V --> W[可能生成后续保养通知]
+  W --> X([周期保养闭环])
+  U -->|专项| Y[不回写下次保养]
+  Y --> Z([专项保养闭环])
+  style A fill:#ccfbf1,stroke:#0f766e
+  style B fill:#f0fdfa,stroke:#0f766e
+  style K fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3
+  style R fill:#fee2e2,stroke:#b91c1c
+  style V fill:#ccfbf1,stroke:#0f766e
+  style X fill:#ccfbf1,stroke:#0f766e
+  style Z fill:#ffedd5,stroke:#b45309
+
+</pre><div class='legend'>要点：通知页不能手工新增；未生效不能完工；派工时段不可交叉；专项不回写下次保养。</div>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'base',
+themeVariables:{primaryColor:'#f0fdfa',primaryTextColor:'#0f172a',primaryBorderColor:'#0f766e',
+lineColor:'#64748b',secondaryColor:'#f8fafc',tertiaryColor:'#fff',
+fontFamily:'-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'},
+flowchart:{curve:'basis',htmlLabels:true,padding:14}});
+</script></body></html>

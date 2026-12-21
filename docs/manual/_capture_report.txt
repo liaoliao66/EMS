@@ -1,0 +1,5 @@
+success=48
+failed=0
+dir=I:\产品\EMS\docs\manual\screenshots
+port=8765
+browser=C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe

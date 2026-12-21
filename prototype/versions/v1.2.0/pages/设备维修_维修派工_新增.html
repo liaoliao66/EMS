@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>新增维修派工 · 弹窗 · EMS v1.2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .req::after { content: "*"; color: #e11d48; margin-left: 2px; }
+    .sec-bar { border-left: 3px solid #2563eb; padding-left: 8px; margin-bottom: 12px; }
+    .sec-bar h3 { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .form-label { display: block; margin-bottom: 6px; font-size: 13px; color: #334155; }
+    .plan-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .plan-table th, .plan-table td { border: 1px solid #e2e8f0; padding: 10px 12px; vertical-align: middle; }
+    .plan-table th { width: 18%; background: #f8fafc; color: #64748b; font-weight: 500; text-align: left; }
+    .plan-table td { color: #0f172a; background: #fff; }
+    .upload-box {
+      border: 1px dashed #cbd5e1; border-radius: 0.5rem; padding: 20px 12px;
+      text-align: center; background: #fafafa; color: #64748b; font-size: 12px;
+    }
+    .photo-slot {
+      width: 96px; height: 96px; border: 1px dashed #cbd5e1; border-radius: 0.5rem;
+      background: #fafafa; display: inline-flex; align-items: center; justify-content: center;
+      color: #94a3b8; font-size: 12px;
+    }
+    .addon-input { display: flex; align-items: stretch; }
+    .addon-input .input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .addon-suffix {
+      display: inline-flex; align-items: center; padding: 0 12px;
+      border: 1px solid #e2e8f0; border-left: 0; border-radius: 0 0.9rem 0.9rem 0;
+      background: #f8fafc; color: #64748b; font-size: 13px; white-space: nowrap;
+    }
+    .standalone-panel.wide-dispatch { width: min(980px, calc(100% - 32px)); }
+  </style>
+</head>
+<body class="modal-page">
+  <div id="root" class="modal-page-panel">
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-3">
+      <div class="text-sm font-semibold text-slate-900">新增维修派工</div>
+      <button type="button" class="lightbox-close static" onclick="closeModalOrBack('设备维修_维修派工_page.html')" aria-label="关闭">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-auto px-5 py-4">
+      <!-- 维修计划（与现网一致） -->
+      <div class="mb-5">
+        <div class="sec-bar flex items-center justify-between">
+          <h3>维修计划</h3>
+          <button type="button" class="text-sm text-blue-600 hover:underline" onclick="openLightbox('通用_选取维修计划.html')">选择维修计划</button>
+        </div>
+        <table class="plan-table">
+          <tr>
+            <th class="req">维修计划单号</th>
+            <td>WXWX-202508090001</td>
+            <th class="req">维修计划时间</th>
+            <td>2025-08-09 09:00 至 2025-08-09 17:00</td>
+          </tr>
+          <tr>
+            <th class="req">运营设备编号</th>
+            <td>W-447744</td>
+            <th class="req">运营设备名称</th>
+            <td>门机</td>
+          </tr>
+          <tr>
+            <th class="req">规格型号</th>
+            <td>1345</td>
+            <th class="req">使用位置</th>
+            <td>泊位2</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 维修记录：仅新增「派工工时」 -->
+      <div class="mb-2">
+        <div class="sec-bar"><h3>维修记录</h3></div>
+
+        <div class="mb-4">
+          <label class="form-label">派工单号</label>
+          <input class="input" placeholder="请输入" />
+        </div>
+
+        <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="form-label req">维修时间</label>
+            <div class="grid grid-cols-1 items-center gap-2 md:grid-cols-[1fr_auto_1fr]">
+              <input id="tStart" class="input" type="datetime-local" value="2025-08-09T12:00" onchange="syncDispatchHours()" />
+              <span class="hidden text-sm text-slate-400 md:inline">至</span>
+              <input id="tEnd" class="input" type="datetime-local" value="2025-08-09T17:00" onchange="syncDispatchHours()" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label req">维修人员</label>
+            <input id="person" class="input" placeholder="请输入" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">派工工时</label>
+          <div class="addon-input max-w-md">
+            <input id="dispatchHours" class="input" type="number" min="0" step="0.1" placeholder="请输入" />
+            <span class="addon-suffix">小时</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">非必填；默认 = 派工结束时间 − 派工开始时间（小时，保留 1 位小数），可改</p>
+        </div>
+
+        <div class="mb-4">
+          <div class="mb-1 flex items-center justify-between">
+            <label class="form-label mb-0">维修概述</label>
+            <span class="text-xs text-slate-400"><span id="overviewCount">0</span> / 500</span>
+          </div>
+          <textarea id="overview" class="textarea" rows="4" maxlength="500" placeholder="请输入" oninput="document.getElementById('overviewCount').textContent=this.value.length"></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">相关文档</label>
+          <button type="button" class="upload-box w-full" onclick="toast('已选择相关文档（原型）')">
+            <i class="fa-solid fa-cloud-arrow-up mb-2 text-lg text-slate-400"></i>
+            <div>上传文件</div>
+            <div class="mt-1 text-[11px] text-slate-400">支持扩展名：.rar .zip .doc .docx .pdf .jpg… ，单个文件不能超过 500MB，最多上传 30 个文件</div>
+          </button>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label">现场照片</label>
+          <button type="button" class="photo-slot" onclick="toast('已上传现场照片（原型）')">
+            <span><i class="fa-solid fa-plus mb-1 block"></i>上传图片</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button type="button" class="btn-ghost px-4 py-2 text-sm" onclick="closeModalOrBack('设备维修_维修派工_page.html')">
+          <i class="fa-solid fa-xmark mr-1"></i>取消
+        </button>
+        <button type="button" class="btn-brand px-4 py-2 text-sm" onclick="submitForm()">
+          <i class="fa-solid fa-check mr-1"></i>确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="../assets/common.js"></script>
+  <script>
+    (function () {
+      const embed = new URLSearchParams(location.search).get("embed") === "1";
+      if (!embed) {
+        document.body.classList.add("standalone-lightbox");
+        const root = document.getElementById("root");
+        root.classList.add("standalone-panel", "wide-dispatch");
+        root.classList.remove("modal-page-panel");
+      }
+      syncDispatchHours();
+    })();
+
+    function syncDispatchHours() {
+      const s = document.getElementById("tStart").value;
+      const e = document.getElementById("tEnd").value;
+      const el = document.getElementById("dispatchHours");
+      if (!s || !e) return;
+      const ms = new Date(e).getTime() - new Date(s).getTime();
+      if (isNaN(ms) || ms < 0) {
+        el.value = "";
+        return;
+      }
+      el.value = (ms / 3600000).toFixed(1);
+    }
+
+    function submitForm() {
+      const hours = document.getElementById("dispatchHours").value;
+      if (hours !== "" && (Number(hours) < 0 || !/^\d+(\.\d)?$/.test(hours))) {
+        toast("派工工时须 ≥ 0，最多 1 位小数");
+        return;
+      }
+      if (!document.getElementById("tStart").value || !document.getElementById("tEnd").value) {
+        toast("请选择维修时间");
+        return;
+      }
+      if (!document.getElementById("person").value.trim()) {
+        toast("请输入维修人员");
+        return;
+      }
+      toast("已确定（提交后由平台审批承接）");
+      setTimeout(function () {
+        saveAndClose("设备维修_维修派工_page.html");
+      }, 500);
+    }
+  </script>
+</body>
+</html>

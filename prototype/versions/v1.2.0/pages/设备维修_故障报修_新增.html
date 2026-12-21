@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>新增故障报修 · 弹窗 · EMS v1.2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .req::after { content: "*"; color: #e11d48; margin-left: 2px; }
+    .sec-bar { border-left: 3px solid #2563eb; padding-left: 8px; margin-bottom: 12px; }
+    .sec-bar h3 { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .form-label { display: block; margin-bottom: 6px; font-size: 13px; color: #334155; }
+    .equip-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .equip-table th, .equip-table td { border: 1px solid #e2e8f0; padding: 10px 12px; vertical-align: middle; }
+    .equip-table th { width: 18%; background: #f8fafc; color: #64748b; font-weight: 500; text-align: left; }
+    .equip-table td { color: #0f172a; background: #fff; }
+    .photo-slot {
+      width: 96px; height: 96px; border: 1px dashed #cbd5e1; border-radius: 0.5rem;
+      background: #fafafa; display: inline-flex; align-items: center; justify-content: center;
+      color: #94a3b8; font-size: 12px;
+    }
+    .standalone-panel.wide-fault { width: min(920px, calc(100% - 32px)); }
+  </style>
+</head>
+<body class="modal-page">
+  <div id="root" class="modal-page-panel">
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-3">
+      <div class="text-sm font-semibold text-slate-900">新增故障报修</div>
+      <button type="button" class="lightbox-close static" onclick="closeModalOrBack('设备维修_故障报修_page.html')" aria-label="关闭">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-auto px-5 py-4">
+      <!-- 运营设备回显 -->
+      <div class="mb-5">
+        <div class="mb-2 flex justify-end">
+          <button type="button" class="text-sm text-blue-600 hover:underline" onclick="openLightbox('通用_选择运营设备.html')">选择运营设备</button>
+        </div>
+        <table class="equip-table">
+          <tr>
+            <th class="req">运营设备编号</th>
+            <td>W-447744</td>
+            <th class="req">运营设备名称</th>
+            <td>门机</td>
+          </tr>
+          <tr>
+            <th class="req">规格型号</th>
+            <td>1345</td>
+            <th class="req">使用位置</th>
+            <td>泊位2</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 故障信息：仅新增「是否停机」 -->
+      <div class="mb-2">
+        <div class="sec-bar"><h3>故障信息</h3></div>
+
+        <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="form-label req">故障报修单号</label>
+            <input class="input" placeholder="请输入" />
+          </div>
+          <div>
+            <label class="form-label req">故障类型</label>
+            <select class="select">
+              <option value="">请选择</option>
+              <option>运行故障</option>
+              <option>机械故障</option>
+              <option>电气故障</option>
+              <option>其他</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label req">严重等级</label>
+            <select class="select">
+              <option value="">请选择</option>
+              <option>一般</option>
+              <option>严重</option>
+              <option>紧急</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label req">故障发生时间</label>
+            <input class="input" type="datetime-local" />
+          </div>
+          <div>
+            <label class="form-label">是否停机</label>
+            <select id="isStop" class="select">
+              <option value="">请选择</option>
+              <option value="是">是</option>
+              <option value="否">否</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="mb-1 flex items-center justify-between">
+            <label class="form-label req mb-0">故障描述</label>
+            <span class="text-xs text-slate-400"><span id="descCount">0</span> / 500</span>
+          </div>
+          <textarea id="desc" class="textarea" rows="4" maxlength="500" placeholder="请输入" oninput="document.getElementById('descCount').textContent=this.value.length"></textarea>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label">相关资料</label>
+          <button type="button" class="photo-slot" onclick="toast('已上传相关资料（原型）')">
+            <span><i class="fa-solid fa-plus mb-1 block"></i>上传图片</span>
+          </button>
+          <p class="mt-2 text-xs text-slate-400">注：支持文件格式 .png .jpg .jpeg，单个文件不能超过 500MB，数量限制 30 个</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button type="button" class="btn-ghost px-4 py-2 text-sm" onclick="closeModalOrBack('设备维修_故障报修_page.html')">
+          <i class="fa-solid fa-xmark mr-1"></i>取消
+        </button>
+        <button type="button" class="btn-brand px-4 py-2 text-sm" onclick="submitForm()">
+          <i class="fa-solid fa-check mr-1"></i>确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="../assets/common.js"></script>
+  <script>
+    (function () {
+      const embed = new URLSearchParams(location.search).get("embed") === "1";
+      if (!embed) {
+        document.body.classList.add("standalone-lightbox");
+        const root = document.getElementById("root");
+        root.classList.add("standalone-panel", "wide-fault");
+        root.classList.remove("modal-page-panel");
+      }
+    })();
+
+    function submitForm() {
+      toast("已确定（提交后由平台审批承接）");
+      setTimeout(function () {
+        saveAndClose("设备维修_故障报修_page.html");
+      }, 500);
+    }
+  </script>
+</body>
+</html>

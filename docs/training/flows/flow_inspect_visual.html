@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 36px 40px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#fff;color:#0f172a}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;max-width:920px}
+.legend{margin-top:18px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;max-width:920px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:980px;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:4px 0}
+.col{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{min-width:200px;max-width:280px;padding:10px 14px;border:1.5px solid #0f766e;border-radius:10px;background:#f0fdfa;text-align:center;font-size:13px;line-height:1.45;font-weight:600}
+.node.start,.node.end{border-radius:22px;background:#ccfbf1}
+.node.decision{transform:none;border-radius:8px;background:#fff7ed;border-color:#b45309;max-width:300px}
+.node.warn{background:#ffedd5;border-color:#b45309}
+.node.danger{background:#fee2e2;border-color:#b91c1c}
+.node.mute{background:#f1f5f9;border-color:#64748b;border-style:dashed;font-weight:500}
+.node.plain{background:#fff;border-color:#94a3b8}
+.arrow{color:#64748b;font-size:18px;line-height:1;padding:2px 0}
+.branch{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%}
+.branch .arm{display:flex;flex-direction:column;align-items:center;min-width:220px}
+.label{font-size:12px;color:#0f766e;font-weight:700;margin:2px 0 6px}
+.label.warn{color:#b45309}
+.label.danger{color:#b91c1c}
+.sub{font-size:11px;font-weight:500;color:#64748b;display:block;margin-top:2px}
+</style></head><body>
+<h1>点巡检业务流程图</h1>
+<p class="desc">主责：巡检文员（企微扫码为主）。区域建码 → 现场录入 → 正常闭环 / 异常留证；异常且「立即维修」联动故障通知。</p>
+<div class="flow">
+<div class="node start">开始</div><div class="arrow">↓</div>
+<div class="node plain">选择状态正常的运营设备</div><div class="arrow">↓</div>
+<div class="node plain">新增点巡检区域<span class="sub">区域编号唯一</span></div><div class="arrow">↓</div>
+<div class="node">生成区域二维码<span class="sub">新增后永久不变</span></div><div class="arrow">↓</div>
+<div class="node plain">下载或打包下载并现场张贴</div><div class="arrow">↓</div>
+<div class="node decision">录入入口</div><div class="arrow">↓</div>
+<div class="branch">
+  <div class="arm"><div class="label">企微扫码</div><div class="node plain">扫码识别区域</div></div>
+  <div class="arm"><div class="label">PC 点巡检记录</div><div class="node plain">选择已启用区域</div></div>
+</div>
+<div class="arrow">↓ 汇合</div>
+<div class="node plain">按点巡检标准逐项填写</div><div class="arrow">↓</div>
+<div class="node decision">是否全部检查项正常？</div>
+<div class="branch" style="margin-top:8px">
+  <div class="arm">
+    <div class="label">是</div>
+    <div class="node plain">说明/照片非必填</div><div class="arrow">↓</div>
+    <div class="node plain">保存或提交</div><div class="arrow">↓</div>
+    <div class="node end">正常闭环</div>
+    <div class="arrow">⇣</div>
+    <div class="node mute">平台审批承接（如需）</div>
+  </div>
+  <div class="arm">
+    <div class="label warn">任一项异常</div>
+    <div class="node warn">整单判定异常</div><div class="arrow">↓</div>
+    <div class="node warn">必须上传现场照片</div><div class="arrow">↓</div>
+    <div class="node warn">必须填写维修建议</div><div class="arrow">↓</div>
+    <div class="node decision">是否立即维修？</div>
+    <div class="branch" style="margin-top:6px;gap:12px">
+      <div class="arm">
+        <div class="label danger">是</div>
+        <div class="node danger">沉淀故障通知（只读）</div><div class="arrow">↓</div>
+        <div class="node danger end" style="border-radius:22px">转维修：故障报修</div>
+      </div>
+      <div class="arm">
+        <div class="label warn">否</div>
+        <div class="node plain">保存异常记录</div><div class="arrow">↓</div>
+        <div class="node warn end" style="border-radius:22px">异常留痕结束</div>
+        <div class="arrow">⇣</div>
+        <div class="node mute">平台审批承接（如需）</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="legend">要点：区域码永久不变；任一项异常=整单异常；异常必须照片+维修建议；有巡检记录的区域不可删除。</div>
+</body></html>

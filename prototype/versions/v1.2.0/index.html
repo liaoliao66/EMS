@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EMS v1.2.0 原型入口</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-800" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',sans-serif;line-height:1.6;">
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <p class="text-sm font-medium text-teal-700">当前版本：v1.2.0</p>
+    <h1 class="mt-2 text-2xl font-bold text-slate-900">智能设备管理 · 版本原型入口</h1>
+    <p class="mt-3 text-sm text-slate-600">本页及下方全部链接均指向 <strong>prototype/versions/v1.2.0/</strong> 本版目录。页面角标/侧栏已统一为 v1.2.0。</p>
+
+    <!-- 本版快速查看 -->
+    <div class="mt-8 rounded-2xl border border-teal-200 bg-teal-50/40 p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <h2 class="text-sm font-semibold text-slate-900">本版快速查看</h2>
+      <div class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="../../../docs/versions/v1.2.0/prd.html">
+          <i class="fa-solid fa-book mr-2 text-teal-600"></i>PRD 阅读页
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/flow_index.html">
+          <i class="fa-solid fa-diagram-project mr-2 text-teal-600"></i>流程图入口
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/flow_business_overview.html">
+          <i class="fa-solid fa-sitemap mr-2 text-teal-600"></i>完整业务流程图
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/flow_repair_swimlane.html">
+          <i class="fa-solid fa-table-columns mr-2 text-teal-600"></i>维修职能泳道图
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/设备维修_故障报修_新增.html">
+          <i class="fa-solid fa-desktop mr-2 text-teal-600"></i>PC · 新增故障报修（是否停机）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/设备维修_维修计划_新增.html">
+          <i class="fa-solid fa-desktop mr-2 text-teal-600"></i>PC · 新增维修计划（计划工时）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/设备维修_维修派工_新增.html">
+          <i class="fa-solid fa-desktop mr-2 text-teal-600"></i>PC · 新增维修派工（派工工时）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/设备维修_维修完工_新增.html">
+          <i class="fa-solid fa-desktop mr-2 text-teal-600"></i>PC · 新增维修完工（工时/停机）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/wecom/wecom_故障报修_新增.html">
+          <i class="fa-brands fa-weixin mr-2 text-teal-600"></i>企微 · 新增故障报修（是否停机）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/wecom/wecom_维修计划_新增.html">
+          <i class="fa-brands fa-weixin mr-2 text-teal-600"></i>企微 · 新增维修计划（计划工时）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/wecom/wecom_维修派工_新增.html">
+          <i class="fa-brands fa-weixin mr-2 text-teal-600"></i>企微 · 新增维修派工（派工工时）
+        </a>
+        <a class="rounded-xl bg-white px-3 py-2.5 text-teal-800 shadow-sm hover:bg-teal-50" href="pages/wecom/wecom_维修完工_新增.html">
+          <i class="fa-brands fa-weixin mr-2 text-teal-600"></i>企微 · 新增维修完工（工时/停机）
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <a href="pages/flow_index.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-teal-700"><i class="fa-solid fa-diagram-project"></i><span class="font-semibold">维修流程图入口</span></div>
+        <p class="mt-2 text-sm text-slate-500">主流程 · 职能泳道 · 状态机 · 大型故障多计划示意</p>
+      </a>
+      <a href="../../../docs/versions/v1.2.0/prd.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+        <div class="font-semibold text-slate-900">PRD 阅读页</div>
+        <p class="mt-2 text-sm text-slate-500">v1.2.0 需求文档（维修闭环 + 计划工时）</p>
+      </a>
+      <a id="pc" href="pages/设备维修_维修计划_page.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-teal-700"><i class="fa-solid fa-desktop"></i><span class="font-semibold">PC 端 · 维修计划</span></div>
+        <p class="mt-2 text-sm text-slate-500">列表入口；可进入新增页查看「计划工时」字段。</p>
+      </a>
+      <a id="wecom" href="pages/wecom/wecom_入口.html" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-2 text-teal-700"><i class="fa-brands fa-weixin"></i><span class="font-semibold">企微 H5 入口</span></div>
+        <p class="mt-2 text-sm text-slate-500">带手机壳演示；含是否停机、计划/派工/完工工时全链路。</p>
+      </a>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 class="text-sm font-semibold text-slate-900">PC 模块快速入口</h2>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/基础配置_设备清单_page.html">设备清单</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/设备运营_运营设备_page.html">运营设备</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/点巡检_点巡检记录_page.html">点巡检记录</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/保养管理_保养计划_page.html">保养计划</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/设备维修_故障报修_page.html">故障报修</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/设备维修_维修计划_page.html">维修计划</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/设备维修_维修计划_新增.html">新增维修计划</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/运行管理_加油记录_page.html">加油记录</a>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 class="text-sm font-semibold text-slate-900">企微 H5 快速入口</h2>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_入口.html">工作台入口</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_保养通知_列表.html">保养通知</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_保养计划_列表.html">保养计划</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_保养完工_列表.html">保养完工</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_故障通知_列表.html">故障通知</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_故障报修_列表.html">故障报修</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/wecom/wecom_故障报修_新增.html">新增故障报修</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/wecom/wecom_维修计划_列表.html">维修计划</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/wecom/wecom_维修计划_新增.html">新增维修计划</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_维修派工_列表.html">维修派工</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/wecom/wecom_维修派工_新增.html">新增维修派工</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/wecom/wecom_维修完工_列表.html">维修完工</a>
+        <a class="rounded-xl bg-teal-50 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100" href="pages/wecom/wecom_维修完工_新增.html">新增维修完工</a>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 class="text-sm font-semibold text-slate-900">流程图快速入口</h2>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_index.html">流程图总入口</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_business_overview.html">完整业务图</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_repair_process.html">维修主流程</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_repair_swimlane.html">职能泳道图</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_repair_state.html">故障状态机</a>
+        <a class="rounded-xl bg-slate-50 px-3 py-2 hover:bg-teal-50" href="pages/flow_repair_large.html">大型故障示意</a>
+      </div>
+    </div>
+
+    <a class="mt-6 inline-block text-sm text-teal-700 hover:underline" href="../../index.html">返回全局总入口</a>
+  </div>
+</body>
+</html>

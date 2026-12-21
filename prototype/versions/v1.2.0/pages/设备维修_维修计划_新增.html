@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>新增维修计划 · 弹窗 · EMS v1.2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .req::after { content: "*"; color: #e11d48; margin-left: 2px; }
+    .sec-bar { border-left: 3px solid #2563eb; padding-left: 8px; margin-bottom: 12px; }
+    .sec-bar h3 { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .field-k { font-size: 12px; color: #64748b; }
+    .field-v { margin-top: 2px; font-size: 14px; color: #0f172a; word-break: break-all; }
+    .form-label { display: block; margin-bottom: 6px; font-size: 13px; color: #334155; }
+    .upload-box {
+      border: 1px dashed #cbd5e1; border-radius: 0.5rem; padding: 20px 12px;
+      text-align: center; background: #fafafa; color: #64748b; font-size: 12px;
+    }
+    .addon-input { display: flex; align-items: stretch; }
+    .addon-input .input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .addon-suffix {
+      display: inline-flex; align-items: center; padding: 0 12px;
+      border: 1px solid #e2e8f0; border-left: 0; border-radius: 0 0.9rem 0.9rem 0;
+      background: #f8fafc; color: #64748b; font-size: 13px; white-space: nowrap;
+    }
+    .standalone-panel.wide-plan { width: min(980px, calc(100% - 32px)); }
+  </style>
+</head>
+<body class="modal-page">
+  <div id="root" class="modal-page-panel">
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-3">
+      <div class="text-sm font-semibold text-slate-900">新增维修计划</div>
+      <button type="button" class="lightbox-close static" onclick="closeModalOrBack('设备维修_维修计划_page.html')" aria-label="关闭">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-auto px-5 py-4">
+      <!-- 设备信息：与现网截图一致 -->
+      <div class="mb-5">
+        <div class="sec-bar flex items-center justify-between">
+          <h3>设备信息</h3>
+          <button type="button" class="text-sm text-blue-600 hover:underline" onclick="openLightbox('通用_选取故障设备.html')">选择故障设备</button>
+        </div>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
+          <div><div class="field-k req">运营设备编号</div><div class="field-v">W-447744</div></div>
+          <div><div class="field-k req">运营设备名称</div><div class="field-v">门机</div></div>
+          <div><div class="field-k req">规格型号</div><div class="field-v">1345</div></div>
+          <div><div class="field-k req">使用位置</div><div class="field-v">泊位2</div></div>
+          <div><div class="field-k req">故障单号</div><div class="field-v">WXGZ-202505050001</div></div>
+          <div><div class="field-k req">故障类型</div><div class="field-v">运行故障</div></div>
+          <div><div class="field-k req">严重等级</div><div class="field-v">严重</div></div>
+          <div><div class="field-k req">故障发生时间</div><div class="field-v">2025-05-05 12:00</div></div>
+        </div>
+      </div>
+
+      <!-- 计划信息：与现网截图一致，仅新增「计划工时」 -->
+      <div class="mb-2">
+        <div class="sec-bar"><h3>计划信息</h3></div>
+
+        <div class="mb-4">
+          <label class="form-label">维修计划单号</label>
+          <input class="input" placeholder="请输入" />
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label req">计划维修时间</label>
+          <div class="grid grid-cols-1 items-center gap-2 md:grid-cols-[1fr_auto_1fr]">
+            <input id="tStart" class="input" type="datetime-local" onchange="syncPlanHours()" />
+            <span class="hidden text-sm text-slate-400 md:inline">至</span>
+            <input id="tEnd" class="input" type="datetime-local" onchange="syncPlanHours()" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">计划工时</label>
+          <div class="addon-input">
+            <input id="planHours" class="input" type="number" min="0" step="0.1" placeholder="请输入" />
+            <span class="addon-suffix">小时</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">非必填；默认 = 计划结束时间 − 计划开始时间（小时，保留 1 位小数），可改</p>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label req">通知人员</label>
+          <select id="notifyPerson" class="select">
+            <option value="">请选择</option>
+            <option>设备主管</option>
+            <option>维保班长</option>
+            <option>武穴管理员</option>
+            <option>张倩</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label req">计划维修人员</label>
+          <input id="persons" class="input" placeholder="请输入" />
+        </div>
+
+        <div class="mb-4">
+          <div class="mb-1 flex items-center justify-between">
+            <label class="form-label req mb-0">故障分析概述</label>
+            <span class="text-xs text-slate-400"><span id="analysisCount">0</span> / 500</span>
+          </div>
+          <textarea id="analysis" class="textarea" rows="4" maxlength="500" placeholder="请输入" oninput="document.getElementById('analysisCount').textContent=this.value.length"></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">故障分析文档</label>
+          <button type="button" class="upload-box w-full" onclick="toast('已选择故障分析文档（原型）')">
+            <i class="fa-solid fa-cloud-arrow-up mb-2 text-lg text-slate-400"></i>
+            <div>将文件拖到此处，或<em class="not-italic text-blue-600">点击上传</em></div>
+            <div class="mt-1 text-[11px] text-slate-400">支持扩展名：.doc .docx .pdf ，单个文件不能超过 500MB，最多上传 30 个文件</div>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <div class="mb-1 flex items-center justify-between">
+            <label class="form-label req mb-0">维修方案概述</label>
+            <span class="text-xs text-slate-400"><span id="schemeCount">0</span> / 500</span>
+          </div>
+          <textarea id="scheme" class="textarea" rows="4" maxlength="500" placeholder="请输入" oninput="document.getElementById('schemeCount').textContent=this.value.length"></textarea>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label">维修方案文档</label>
+          <button type="button" class="upload-box w-full" onclick="toast('已选择维修方案文档（原型）')">
+            <i class="fa-solid fa-cloud-arrow-up mb-2 text-lg text-slate-400"></i>
+            <div>将文件拖到此处，或<em class="not-italic text-blue-600">点击上传</em></div>
+            <div class="mt-1 text-[11px] text-slate-400">支持扩展名：.doc .docx .pdf ，单个文件不能超过 500MB，最多上传 30 个文件</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button type="button" class="btn-ghost px-4 py-2 text-sm" onclick="closeModalOrBack('设备维修_维修计划_page.html')">
+          <i class="fa-solid fa-xmark mr-1"></i>取消
+        </button>
+        <button type="button" class="btn-brand px-4 py-2 text-sm" onclick="submitForm()">
+          <i class="fa-solid fa-check mr-1"></i>确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="../assets/common.js"></script>
+  <script>
+    (function () {
+      const embed = new URLSearchParams(location.search).get("embed") === "1";
+      if (!embed) {
+        document.body.classList.add("standalone-lightbox");
+        const root = document.getElementById("root");
+        root.classList.add("standalone-panel", "wide-plan");
+        root.classList.remove("modal-page-panel");
+      }
+    })();
+
+    function syncPlanHours() {
+      const s = document.getElementById("tStart").value;
+      const e = document.getElementById("tEnd").value;
+      const el = document.getElementById("planHours");
+      if (!s || !e) return;
+      const ms = new Date(e).getTime() - new Date(s).getTime();
+      if (isNaN(ms) || ms < 0) {
+        el.value = "";
+        return;
+      }
+      el.value = (ms / 3600000).toFixed(1);
+    }
+
+    function submitForm() {
+      const hours = document.getElementById("planHours").value;
+      if (hours !== "" && (Number(hours) < 0 || !/^\d+(\.\d)?$/.test(hours))) {
+        toast("计划工时须 ≥ 0，最多 1 位小数");
+        return;
+      }
+      if (!document.getElementById("tStart").value || !document.getElementById("tEnd").value) {
+        toast("请选择计划维修时间");
+        return;
+      }
+      if (!document.getElementById("notifyPerson").value) {
+        toast("请选择通知人员");
+        return;
+      }
+      if (!document.getElementById("persons").value.trim()) {
+        toast("请输入计划维修人员");
+        return;
+      }
+      if (!document.getElementById("analysis").value.trim()) {
+        toast("请填写故障分析概述");
+        return;
+      }
+      if (!document.getElementById("scheme").value.trim()) {
+        toast("请填写维修方案概述");
+        return;
+      }
+      toast("已确定（提交后由平台审批承接）");
+      setTimeout(function () {
+        saveAndClose("设备维修_维修计划_page.html");
+      }, 500);
+    }
+  </script>
+</body>
+</html>

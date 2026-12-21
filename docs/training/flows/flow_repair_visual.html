@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 36px 40px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#fff;color:#0f172a}
+h1{font-size:22px;margin:0 0 8px;color:#0f766e}
+.desc{color:#475569;font-size:14px;line-height:1.65;margin:0 0 20px;max-width:920px}
+.legend{margin-top:18px;font-size:12px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:12px;max-width:920px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:980px;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:4px 0}
+.col{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{min-width:200px;max-width:280px;padding:10px 14px;border:1.5px solid #0f766e;border-radius:10px;background:#f0fdfa;text-align:center;font-size:13px;line-height:1.45;font-weight:600}
+.node.start,.node.end{border-radius:22px;background:#ccfbf1}
+.node.decision{transform:none;border-radius:8px;background:#fff7ed;border-color:#b45309;max-width:300px}
+.node.warn{background:#ffedd5;border-color:#b45309}
+.node.danger{background:#fee2e2;border-color:#b91c1c}
+.node.mute{background:#f1f5f9;border-color:#64748b;border-style:dashed;font-weight:500}
+.node.plain{background:#fff;border-color:#94a3b8}
+.arrow{color:#64748b;font-size:18px;line-height:1;padding:2px 0}
+.branch{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%}
+.branch .arm{display:flex;flex-direction:column;align-items:center;min-width:220px}
+.label{font-size:12px;color:#0f766e;font-weight:700;margin:2px 0 6px}
+.label.warn{color:#b45309}
+.label.danger{color:#b91c1c}
+.sub{font-size:11px;font-weight:500;color:#64748b;display:block;margin-top:2px}
+</style></head><body>
+<h1>维修业务流程图</h1>
+<p class="desc">主责：维保人员。巡检联动或手工报修 → 计划（可多条）→ 派工（一计划一次）→ 完工（一故障一次）。</p>
+<div class="flow">
+<div class="node start danger" style="background:#fee2e2;border-color:#b91c1c">故障发现</div><div class="arrow">↓</div>
+<div class="node decision">入口来源</div>
+<div class="branch">
+  <div class="arm">
+    <div class="label danger">巡检异常且立即维修</div>
+    <div class="node plain">故障通知只读</div><div class="arrow">↓</div>
+    <div class="node plain">故障报修</div>
+  </div>
+  <div class="arm">
+    <div class="label">直接报修</div>
+    <div class="node plain">故障报修</div>
+  </div>
+</div>
+<div class="arrow">↓ 汇合</div>
+<div class="node plain">选设备并填写故障信息</div><div class="arrow">↓</div>
+<div class="node plain">保存报修单 → 状态：待计划</div><div class="arrow">↓</div>
+<div class="node">新增维修计划<span class="sub">时间晚于报修 · 一故障可多计划</span></div><div class="arrow">↓</div>
+<div class="node plain">保存或提交</div><div class="arrow">↓</div>
+<div class="node mute">平台审批承接</div><div class="arrow">↓</div>
+<div class="node decision">是否继续加计划？</div>
+<div class="branch">
+  <div class="arm"><div class="label">是</div><div class="node plain">回到新增维修计划</div></div>
+  <div class="arm"><div class="label">否</div><div class="node plain">计划生效且故障未完工</div></div>
+</div>
+<div class="arrow">↓</div>
+<div class="node warn">维修派工 · 一计划一次</div><div class="arrow">↓</div>
+<div class="node decision">作废计划？</div>
+<div class="branch">
+  <div class="arm"><div class="label">无派工</div><div class="node plain">允许作废</div></div>
+  <div class="arm"><div class="label danger">已派工</div><div class="node danger">拦截：无法作废</div></div>
+</div>
+<div class="arrow">↓</div>
+<div class="node plain">维修完工 · 回显全部计划与派工</div><div class="arrow">↓</div>
+<div class="node decision">是否已完工过？</div>
+<div class="branch">
+  <div class="arm"><div class="label danger">是</div><div class="node danger">拦截：一故障一次完工</div></div>
+  <div class="arm">
+    <div class="label">否</div>
+    <div class="node">验收确认</div><div class="arrow">↓</div>
+    <div class="node plain">状态：已完工 · 设备状态恢复</div><div class="arrow">↓</div>
+    <div class="node end">维修闭环结束</div>
+  </div>
+</div>
+</div>
+<div class="legend">硬规则：一故障多计划 · 一计划一派工 · 一故障一完工。故障通知不能代替报修单。</div>
+</body></html>
